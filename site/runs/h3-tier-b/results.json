@@ -1,0 +1,484 @@
+{
+ "run": "H3 Tier B v0.1 (synthetic stroke)",
+ "opensim": "version 4.6-2026-06-22-85aaf64, build date 18:15:41 Jun 22 2026",
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "model": "Rajagopal2016.osim from opensim-org/opensim-models d9b05d4 (MIT Use Agreement, https://simtk.org/projects/full_body)",
+ "synthetic_start": {
+  "arm_flex_r": 0,
+  "arm_add_r": -100,
+  "arm_rot_r": -90,
+  "elbow_flex_r": 100,
+  "pro_sup_r": 0,
+  "wrist_flex_r": -30,
+  "wrist_dev_r": 0
+ },
+ "synthetic_end": {
+  "arm_flex_r": 20,
+  "arm_add_r": -100,
+  "arm_rot_r": 10,
+  "elbow_flex_r": 20,
+  "pro_sup_r": 60,
+  "wrist_flex_r": 10,
+  "wrist_dev_r": 0
+ },
+ "profile": "q = q0 + d (3x^2 - x^3)/2, x = t/T: zero speed at maximum external rotation, peak speed at impact",
+ "elliott_2003": {
+  "ir_at_max_er": 64.9,
+  "varus_at_max_er": 67.6,
+  "doi": "10.1016/s1440-2440(03)80011-7"
+ },
+ "total_run_seconds": 34.04142737388611,
+ "cases": [
+  {
+   "racket_mass_kg": 0.3,
+   "racket_com_m": 0.25,
+   "racket_length_m": 0.45,
+   "elbow_flex_start_deg": 80,
+   "baseline": {
+    "duration_s": 0.08490258297759568,
+    "external_rotation_deg": 90,
+    "ir_at_max_er": 64.90000000005475,
+    "varus_at_max_er": 64.69062729807905,
+    "ir_peak": 64.90000000005475,
+    "varus_peak": 106.71692189839928,
+    "elbow_flex_peak": 85.21032877348199,
+    "racket_speed_at_impact": 12.300003617726073,
+    "hand_speed_at_impact": 5.273868936277203,
+    "max_accel_error": 1.7848833522293717e-11
+   },
+   "reduced_er": {
+    "duration_s": 0.07571981899479144,
+    "external_rotation_deg": 60,
+    "ir_at_max_er": 42.43843205989146,
+    "varus_at_max_er": 42.47937794735042,
+    "ir_peak": 42.43843205989146,
+    "varus_peak": 77.1441277377452,
+    "elbow_flex_peak": 66.08632875582468,
+    "racket_speed_at_impact": 12.30000361772564,
+    "hand_speed_at_impact": 5.692351553402276,
+    "max_accel_error": 1.0402345651527867e-11
+   }
+  },
+  {
+   "racket_mass_kg": 0.3,
+   "racket_com_m": 0.25,
+   "racket_length_m": 0.45,
+   "elbow_flex_start_deg": 100,
+   "baseline": {
+    "duration_s": 0.09244214291262241,
+    "external_rotation_deg": 90,
+    "ir_at_max_er": 64.90000000009438,
+    "varus_at_max_er": 61.08580089246086,
+    "ir_peak": 64.90000000009438,
+    "varus_peak": 125.84013029074171,
+    "elbow_flex_peak": 74.50772889943514,
+    "racket_speed_at_impact": 13.471924573465628,
+    "hand_speed_at_impact": 6.1071577122221905,
+    "max_accel_error": 1.5916157281026244e-11
+   },
+   "reduced_er": {
+    "duration_s": 0.08524497768873908,
+    "external_rotation_deg": 60,
+    "ir_at_max_er": 39.81210997198657,
+    "varus_at_max_er": 37.98639620276598,
+    "ir_peak": 39.81210997198657,
+    "varus_peak": 87.23802288251784,
+    "elbow_flex_peak": 73.97077923975922,
+    "racket_speed_at_impact": 13.471924573484662,
+    "hand_speed_at_impact": 6.511316956366444,
+    "max_accel_error": 1.1993961379630491e-11
+   }
+  },
+  {
+   "racket_mass_kg": 0.3,
+   "racket_com_m": 0.25,
+   "racket_length_m": 0.45,
+   "elbow_flex_start_deg": 120,
+   "baseline": {
+    "duration_s": 0.08883454612718347,
+    "external_rotation_deg": 90,
+    "ir_at_max_er": 64.90000000019369,
+    "varus_at_max_er": 64.07399507917039,
+    "ir_peak": 81.21420342137132,
+    "varus_peak": 173.72360453743386,
+    "elbow_flex_peak": 86.88123321853514,
+    "racket_speed_at_impact": 16.48631951256442,
+    "hand_speed_at_impact": 7.727876916984856,
+    "max_accel_error": 2.0463630789890885e-11
+   },
+   "reduced_er": {
+    "duration_s": 0.08369401378486031,
+    "external_rotation_deg": 60,
+    "ir_at_max_er": 37.78044762512896,
+    "varus_at_max_er": 38.17484335540814,
+    "ir_peak": 52.74653413555272,
+    "varus_peak": 116.47532965461126,
+    "elbow_flex_peak": 99.23927455494471,
+    "racket_speed_at_impact": 16.486319512554154,
+    "hand_speed_at_impact": 8.145201585140693,
+    "max_accel_error": 1.3535839116229909e-11
+   }
+  },
+  {
+   "racket_mass_kg": 0.36,
+   "racket_com_m": 0.25,
+   "racket_length_m": 0.45,
+   "elbow_flex_start_deg": 80,
+   "baseline": {
+    "duration_s": 0.08812191004136492,
+    "external_rotation_deg": 90,
+    "ir_at_max_er": 64.90000000012913,
+    "varus_at_max_er": 65.10721084564543,
+    "ir_peak": 64.90000000012913,
+    "varus_peak": 108.3550693075038,
+    "elbow_flex_peak": 89.08468292926223,
+    "racket_speed_at_impact": 11.850651867265627,
+    "hand_speed_at_impact": 5.0812005182939854,
+    "max_accel_error": 1.8417267710901797e-11
+   },
+   "reduced_er": {
+    "duration_s": 0.0785909549956592,
+    "external_rotation_deg": 60,
+    "ir_at_max_er": 41.90679718582838,
+    "varus_at_max_er": 42.222387308946395,
+    "ir_peak": 41.90679718582838,
+    "varus_peak": 77.86491583627429,
+    "elbow_flex_peak": 67.88806640720242,
+    "racket_speed_at_impact": 11.850651867265217,
+    "hand_speed_at_impact": 5.484394855643972,
+    "max_accel_error": 1.1311840353300795e-11
+   }
+  },
+  {
+   "racket_mass_kg": 0.36,
+   "racket_com_m": 0.25,
+   "racket_length_m": 0.45,
+   "elbow_flex_start_deg": 100,
+   "baseline": {
+    "duration_s": 0.09632125246349807,
+    "external_rotation_deg": 90,
+    "ir_at_max_er": 64.8999999998659,
+    "varus_at_max_er": 61.30242461135693,
+    "ir_peak": 64.8999999998659,
+    "varus_peak": 127.02163927719042,
+    "elbow_flex_peak": 77.01254055186617,
+    "racket_speed_at_impact": 12.929374825149068,
+    "hand_speed_at_impact": 5.861206448048558,
+    "max_accel_error": 1.8907542198576266e-11
+   },
+   "reduced_er": {
+    "duration_s": 0.08882207571673623,
+    "external_rotation_deg": 60,
+    "ir_at_max_er": 39.335467936796874,
+    "varus_at_max_er": 37.69794887863747,
+    "ir_peak": 39.335467936796874,
+    "varus_peak": 87.67690450508472,
+    "elbow_flex_peak": 74.5318790752648,
+    "racket_speed_at_impact": 12.929374825167326,
+    "hand_speed_at_impact": 6.249089139054872,
+    "max_accel_error": 1.2789769243681803e-11
+   }
+  },
+  {
+   "racket_mass_kg": 0.36,
+   "racket_com_m": 0.25,
+   "racket_length_m": 0.45,
+   "elbow_flex_start_deg": 120,
+   "baseline": {
+    "duration_s": 0.09276899731084186,
+    "external_rotation_deg": 90,
+    "ir_at_max_er": 64.9000000001325,
+    "varus_at_max_er": 64.2221489286552,
+    "ir_peak": 81.24490468726552,
+    "varus_peak": 174.6393304396881,
+    "elbow_flex_peak": 87.3035982983955,
+    "racket_speed_at_impact": 15.787113730453433,
+    "hand_speed_at_impact": 7.400127826614512,
+    "max_accel_error": 2.708766544401442e-11
+   },
+   "reduced_er": {
+    "duration_s": 0.08740079257708296,
+    "external_rotation_deg": 60,
+    "ir_at_max_er": 37.28948567493761,
+    "varus_at_max_er": 37.84549114441887,
+    "ir_peak": 52.530813228724654,
+    "varus_peak": 116.63160500752463,
+    "elbow_flex_peak": 99.76004770856005,
+    "racket_speed_at_impact": 15.787113730443592,
+    "hand_speed_at_impact": 7.799753224731952,
+    "max_accel_error": 2.262723342028039e-11
+   }
+  },
+  {
+   "racket_mass_kg": 0.42,
+   "racket_com_m": 0.25,
+   "racket_length_m": 0.45,
+   "elbow_flex_start_deg": 80,
+   "baseline": {
+    "duration_s": 0.09122200925964409,
+    "external_rotation_deg": 90,
+    "ir_at_max_er": 64.89999999992709,
+    "varus_at_max_er": 65.46782193432551,
+    "ir_peak": 64.89999999992709,
+    "varus_peak": 109.82545293780673,
+    "elbow_flex_peak": 92.48206581046576,
+    "racket_speed_at_impact": 11.44791795592148,
+    "hand_speed_at_impact": 4.908520417487967,
+    "max_accel_error": 1.9198864720237907e-11
+   },
+   "reduced_er": {
+    "duration_s": 0.08135575841437188,
+    "external_rotation_deg": 60,
+    "ir_at_max_er": 41.427895596324866,
+    "varus_at_max_er": 41.98009500075734,
+    "ir_peak": 41.427895596324866,
+    "varus_peak": 78.53683319521632,
+    "elbow_flex_peak": 70.78009060135295,
+    "racket_speed_at_impact": 11.44791795592108,
+    "hand_speed_at_impact": 5.298012552264497,
+    "max_accel_error": 9.86233317235019e-12
+   }
+  },
+  {
+   "racket_mass_kg": 0.42,
+   "racket_com_m": 0.25,
+   "racket_length_m": 0.45,
+   "elbow_flex_start_deg": 100,
+   "baseline": {
+    "duration_s": 0.10004230265079178,
+    "external_rotation_deg": 90,
+    "ir_at_max_er": 64.90000000006584,
+    "varus_at_max_er": 61.48777954887146,
+    "ir_peak": 64.90000000006584,
+    "varus_peak": 128.0914301733772,
+    "elbow_flex_peak": 79.18595596921631,
+    "racket_speed_at_impact": 12.448469734603043,
+    "hand_speed_at_impact": 5.643200236941964,
+    "max_accel_error": 1.4431122963287635e-11
+   },
+   "reduced_er": {
+    "duration_s": 0.09225342023342867,
+    "external_rotation_deg": 60,
+    "ir_at_max_er": 38.90575328859833,
+    "varus_at_max_er": 37.43033126801223,
+    "ir_peak": 38.90575328859833,
+    "varus_peak": 88.10650216677111,
+    "elbow_flex_peak": 75.02637225521713,
+    "racket_speed_at_impact": 12.448469734620636,
+    "hand_speed_at_impact": 6.016655721438902,
+    "max_accel_error": 1.2164491636212915e-11
+   }
+  },
+  {
+   "racket_mass_kg": 0.42,
+   "racket_com_m": 0.25,
+   "racket_length_m": 0.45,
+   "elbow_flex_start_deg": 120,
+   "baseline": {
+    "duration_s": 0.09653525115772683,
+    "external_rotation_deg": 90,
+    "ir_at_max_er": 64.89999999976973,
+    "varus_at_max_er": 64.34872057933406,
+    "ir_peak": 81.3247337160536,
+    "varus_peak": 175.4868997554801,
+    "elbow_flex_peak": 87.6922008771509,
+    "racket_speed_at_impact": 15.17119076857722,
+    "hand_speed_at_impact": 7.11141712704954,
+    "max_accel_error": 2.084732386720134e-11
+   },
+   "reduced_er": {
+    "duration_s": 0.09094910700114928,
+    "external_rotation_deg": 60,
+    "ir_at_max_er": 36.8498663688083,
+    "varus_at_max_er": 37.54440961018328,
+    "ir_peak": 52.38287413707053,
+    "varus_peak": 116.82645419514004,
+    "elbow_flex_peak": 100.23222994154108,
+    "racket_speed_at_impact": 15.171190768567776,
+    "hand_speed_at_impact": 7.495451425802529,
+    "max_accel_error": 1.5134560271690134e-11
+   }
+  },
+  {
+   "racket_mass_kg": 0.36,
+   "racket_com_m": 0.2,
+   "racket_length_m": 0.45,
+   "elbow_flex_start_deg": 80,
+   "baseline": {
+    "duration_s": 0.0856260554581695,
+    "external_rotation_deg": 90,
+    "ir_at_max_er": 64.89999999982327,
+    "varus_at_max_er": 64.59122194917788,
+    "ir_peak": 64.89999999982327,
+    "varus_peak": 106.0213626337173,
+    "elbow_flex_peak": 81.08556138960908,
+    "racket_speed_at_impact": 10.780536909565907,
+    "hand_speed_at_impact": 5.229308912799142,
+    "max_accel_error": 1.7706724975141697e-11
+   },
+   "reduced_er": {
+    "duration_s": 0.07686054114146458,
+    "external_rotation_deg": 60,
+    "ir_at_max_er": 42.206327047763665,
+    "varus_at_max_er": 42.263266515001,
+    "ir_peak": 42.206327047763665,
+    "varus_peak": 76.51098894157042,
+    "elbow_flex_peak": 64.61638311761735,
+    "racket_speed_at_impact": 10.780536909548674,
+    "hand_speed_at_impact": 5.607868782565888,
+    "max_accel_error": 1.0885514711844735e-11
+   }
+  },
+  {
+   "racket_mass_kg": 0.36,
+   "racket_com_m": 0.2,
+   "racket_length_m": 0.45,
+   "elbow_flex_start_deg": 100,
+   "baseline": {
+    "duration_s": 0.0928905967259588,
+    "external_rotation_deg": 90,
+    "ir_at_max_er": 64.89999999994444,
+    "varus_at_max_er": 61.06033776319401,
+    "ir_peak": 64.89999999994444,
+    "varus_peak": 125.61454414037178,
+    "elbow_flex_peak": 71.77399450936954,
+    "racket_speed_at_impact": 11.9211293930279,
+    "hand_speed_at_impact": 6.0776738003815485,
+    "max_accel_error": 1.787725523172412e-11
+   },
+   "reduced_er": {
+    "duration_s": 0.08618733564681948,
+    "external_rotation_deg": 60,
+    "ir_at_max_er": 39.60440356705804,
+    "varus_at_max_er": 37.76234792673169,
+    "ir_peak": 39.60440356705804,
+    "varus_peak": 86.7941235478163,
+    "elbow_flex_peak": 72.74816034902426,
+    "racket_speed_at_impact": 11.92112939300992,
+    "hand_speed_at_impact": 6.440123302387396,
+    "max_accel_error": 1.1311840353300795e-11
+   }
+  },
+  {
+   "racket_mass_kg": 0.36,
+   "racket_com_m": 0.2,
+   "racket_length_m": 0.45,
+   "elbow_flex_start_deg": 120,
+   "baseline": {
+    "duration_s": 0.08906160581979342,
+    "external_rotation_deg": 90,
+    "ir_at_max_er": 64.9000000000145,
+    "varus_at_max_er": 64.08230499834428,
+    "ir_peak": 82.12815218207714,
+    "varus_peak": 174.0117841173155,
+    "elbow_flex_peak": 86.85830321631644,
+    "racket_speed_at_impact": 14.677854807952887,
+    "hand_speed_at_impact": 7.708174943938822,
+    "max_accel_error": 1.7635670701565687e-11
+   },
+   "reduced_er": {
+    "duration_s": 0.08436007979742277,
+    "external_rotation_deg": 60,
+    "ir_at_max_er": 37.73328036255587,
+    "varus_at_max_er": 38.018805361322364,
+    "ir_peak": 53.31924201417648,
+    "varus_peak": 116.34621658038208,
+    "elbow_flex_peak": 98.0702846208168,
+    "racket_speed_at_impact": 14.677854807962005,
+    "hand_speed_at_impact": 8.080891049228919,
+    "max_accel_error": 1.4381384971784428e-11
+   }
+  },
+  {
+   "racket_mass_kg": 0.36,
+   "racket_com_m": 0.3,
+   "racket_length_m": 0.45,
+   "elbow_flex_start_deg": 80,
+   "baseline": {
+    "duration_s": 0.09071815258646053,
+    "external_rotation_deg": 90,
+    "ir_at_max_er": 64.9000000002305,
+    "varus_at_max_er": 65.60478093093698,
+    "ir_peak": 64.9000000002305,
+    "varus_peak": 110.64220656697141,
+    "elbow_flex_peak": 97.54711804158065,
+    "racket_speed_at_impact": 12.851565890905677,
+    "hand_speed_at_impact": 4.935782775652193,
+    "max_accel_error": 1.5873524716880638e-11
+   },
+   "reduced_er": {
+    "duration_s": 0.08050862710936231,
+    "external_rotation_deg": 60,
+    "ir_at_max_er": 41.43832582813474,
+    "varus_at_max_er": 41.98983910873485,
+    "ir_peak": 41.43832582813474,
+    "varus_peak": 78.90848492581496,
+    "elbow_flex_peak": 75.9018224472471,
+    "racket_speed_at_impact": 12.851565890893998,
+    "hand_speed_at_impact": 5.353759525582777,
+    "max_accel_error": 1.1880274541908875e-11
+   }
+  },
+  {
+   "racket_mass_kg": 0.36,
+   "racket_com_m": 0.3,
+   "racket_length_m": 0.45,
+   "elbow_flex_start_deg": 100,
+   "baseline": {
+    "duration_s": 0.09990948910590505,
+    "external_rotation_deg": 90,
+    "ir_at_max_er": 64.9000000000747,
+    "varus_at_max_er": 61.53612173505051,
+    "ir_peak": 64.9000000000747,
+    "varus_peak": 128.34438947871786,
+    "elbow_flex_peak": 82.44488542868811,
+    "racket_speed_at_impact": 13.850142251707416,
+    "hand_speed_at_impact": 5.650701961099311,
+    "max_accel_error": 1.9242385462803213e-11
+   },
+   "reduced_er": {
+    "duration_s": 0.09168666204103515,
+    "external_rotation_deg": 60,
+    "ir_at_max_er": 38.9446802880009,
+    "varus_at_max_er": 37.514585265646,
+    "ir_peak": 38.9446802880009,
+    "varus_peak": 88.26515803044413,
+    "elbow_flex_peak": 76.15712252175966,
+    "racket_speed_at_impact": 13.850142251729405,
+    "hand_speed_at_impact": 6.053847487885918,
+    "max_accel_error": 1.2221335055073723e-11
+   }
+  },
+  {
+   "racket_mass_kg": 0.36,
+   "racket_com_m": 0.3,
+   "racket_length_m": 0.45,
+   "elbow_flex_start_deg": 120,
+   "baseline": {
+    "duration_s": 0.09665891978253302,
+    "external_rotation_deg": 90,
+    "ir_at_max_er": 64.89999999997094,
+    "varus_at_max_er": 64.35745751100494,
+    "ir_peak": 80.30492688143875,
+    "varus_peak": 175.14718180881462,
+    "elbow_flex_peak": 90.29844611337182,
+    "racket_speed_at_impact": 16.78309576473759,
+    "hand_speed_at_impact": 7.102318544337215,
+    "max_accel_error": 2.7407409675106464e-11
+   },
+   "reduced_er": {
+    "duration_s": 0.09067597703989426,
+    "external_rotation_deg": 60,
+    "ir_at_max_er": 36.75729682513966,
+    "varus_at_max_er": 37.58871078503596,
+    "ir_peak": 51.5678203851364,
+    "varus_peak": 116.58615675423259,
+    "elbow_flex_peak": 101.25460512899855,
+    "racket_speed_at_impact": 16.783095764725882,
+    "hand_speed_at_impact": 7.518028876019775,
+    "max_accel_error": 2.140865262845182e-11
+   }
+  }
+ ]
+}

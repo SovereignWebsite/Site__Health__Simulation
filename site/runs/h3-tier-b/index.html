@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H3: overhead stroke, shoulder and elbow</title>
+<meta name="description" content="Run H3, Tier B v0.1: a synthetic overhead stroke on the Rajagopal 2016 arms, net shoulder and elbow moments, and reduced external rotation. Not medical advice.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simulation">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://simulation.health.sovereignweb.site/runs/h3-tier-b/">
+<meta property="og:title" content="H3: overhead stroke, shoulder and elbow">
+<meta property="og:description" content="Run H3, Tier B v0.1: a synthetic overhead stroke on the Rajagopal 2016 arms, net shoulder and elbow moments, and reduced external rotation. Not medical advice.">
+<meta property="og:image" content="https://simulation.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simulation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="H3: overhead stroke, shoulder and elbow">
+<meta name="twitter:description" content="Run H3, Tier B v0.1: a synthetic overhead stroke on the Rajagopal 2016 arms, net shoulder and elbow moments, and reduced external rotation. Not medical advice.">
+<meta name="twitter:image" content="https://simulation.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://simulation.health.sovereignweb.site/runs/h3-tier-b/">
+<link rel="stylesheet" href="/assets/css/run.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top">
+  <a class="name" href="/">Simulation</a>
+  <nav class="own" aria-label="This site">
+    <a href="/start/">Start here</a>
+    <a href="/agents/">Use with your AI</a>
+  </nav>
+</header>
+<main id="main">
+<div class="mark">Run H3, Tier B, version 0.1: synthetic stroke (15 Dec 2026)</div>
+<h1>An overhead stroke: shoulder and elbow moments, and less external rotation</h1>
+<p class="note"><strong>A model, not a diagnosis.</strong> This uses a generic adult model and a <strong>synthetic stroke that we designed</strong>, not a recorded one. It is information, not medical advice, and uses no person's data. It gives <strong>net joint moments</strong> (inverse dynamics). It gives <strong>no muscle forces</strong>: the model's arms are driven by ideal torques, not muscles.</p>
+
+<h2>The hypothesis</h2>
+<ul class="plain">
+<li><strong>Question:</strong> in an overhead padel or tennis stroke (a serve or smash shape), what loads fall on the shoulder and the elbow? What changes when the shoulder cannot rotate outwards as far?</li>
+<li><strong>Literature:</strong> in tennis serves, <a href="https://doi.org/10.1016/s1440-2440(03)80011-7">Elliott et al. 2003</a> reported, at maximum external rotation, a shoulder internal rotation torque of 64.9 N m and an elbow varus torque of 67.6 N m in male players. In padel, the elbow is the most common injury site (<a href="https://doi.org/10.1136/bmjsem-2023-001607">Dahmen et al. 2023</a>).</li>
+<li><strong>No open stroke data:</strong> we found no padel or tennis stroke motion data with an open licence, so this run uses a synthetic stroke. It is documented below and labelled as synthetic everywhere.</li>
+<li><strong>How we would know it is wrong:</strong> if the baseline stroke cannot reproduce the published elbow-to-shoulder relation, the model or the stroke is not fit, and the variant means nothing.</li>
+</ul>
+
+<h2>Result</h2>
+<ul class="plain">
+<li><strong>Sanity check: passes on the ratio, not on magnitudes.</strong> We set each stroke's duration so that the shoulder torque at maximum external rotation equals Elliott's 64.9 N m. The magnitudes are therefore calibrated, not predicted. At that instant, the elbow varus moment comes out at 0.94 to 1.01 times the shoulder torque, against 1.04 in Elliott's data (67.6 / 64.9).</li>
+<li><strong>Over the whole stroke the ratio does not hold.</strong> The elbow moment peaks at impact, at 1.63 to 2.18 times the shoulder peak (in results.json, varus_peak against ir_peak). Elliott reports values at maximum external rotation, so only that instant is compared. Our stroke reaches its top speed exactly at impact, which inflates the impact moments.</li>
+<li><strong>Less external rotation (60° instead of 90°), same racket speed at impact:</strong> in every one of the 15 racket and arm settings, both moments are lower. The shoulder torque at maximum external rotation is 35% to 43% lower, and the elbow varus 34% to 42% lower.</li>
+<li><strong>Do not read this as "less rotation protects the elbow".</strong> The direction is set by the rule we used to keep racket speed. All joints share one timing, so the stroke simply gets shorter and the other joints move faster. A person with a stiff shoulder may compensate differently, for example with the trunk, which this model holds still. <strong>For people, H3 is inconclusive.</strong> The run shows that the method works, and how strongly the answer depends on the compensation assumed.</li>
+</ul>
+<table tabindex="0"><caption>Baseline (90° external rotation) and reduced (60°), at the same racket speed at impact. Moments are net, in N m, from inverse dynamics.</caption><thead><tr><th>Racket mass (kg) / centre of mass from hand (m)</th><th>Elbow flexion at start (°)</th><th>Duration, baseline / reduced (ms)</th><th>Racket speed at impact (m/s)</th><th>Baseline shoulder IR at max ER</th><th>Baseline elbow varus at max ER</th><th>Varus / IR</th><th>Shoulder IR at max ER, change</th><th>Elbow varus at max ER, change</th><th>Shoulder IR peak, change</th><th>Elbow varus peak, change</th></tr></thead><tbody><tr><td>0.30 / 0.25</td><td>80</td><td>84.9 / 75.7</td><td>12.3</td><td>64.9</td><td>64.7</td><td>1.00</td><td>−34.6%</td><td>−34.3%</td><td>−34.6%</td><td>−27.7%</td></tr><tr><td>0.30 / 0.25</td><td>100</td><td>92.4 / 85.2</td><td>13.5</td><td>64.9</td><td>61.1</td><td>0.94</td><td>−38.7%</td><td>−37.8%</td><td>−38.7%</td><td>−30.7%</td></tr><tr><td>0.30 / 0.25</td><td>120</td><td>88.8 / 83.7</td><td>16.5</td><td>64.9</td><td>64.1</td><td>0.99</td><td>−41.8%</td><td>−40.4%</td><td>−35.1%</td><td>−33.0%</td></tr><tr><td>0.36 / 0.25</td><td>80</td><td>88.1 / 78.6</td><td>11.9</td><td>64.9</td><td>65.1</td><td>1.00</td><td>−35.4%</td><td>−35.1%</td><td>−35.4%</td><td>−28.1%</td></tr><tr><td>0.36 / 0.25</td><td>100</td><td>96.3 / 88.8</td><td>12.9</td><td>64.9</td><td>61.3</td><td>0.94</td><td>−39.4%</td><td>−38.5%</td><td>−39.4%</td><td>−31.0%</td></tr><tr><td>0.36 / 0.25</td><td>120</td><td>92.8 / 87.4</td><td>15.8</td><td>64.9</td><td>64.2</td><td>0.99</td><td>−42.5%</td><td>−41.1%</td><td>−35.3%</td><td>−33.2%</td></tr><tr><td>0.42 / 0.25</td><td>80</td><td>91.2 / 81.4</td><td>11.4</td><td>64.9</td><td>65.5</td><td>1.01</td><td>−36.2%</td><td>−35.9%</td><td>−36.2%</td><td>−28.5%</td></tr><tr><td>0.42 / 0.25</td><td>100</td><td>100.0 / 92.3</td><td>12.4</td><td>64.9</td><td>61.5</td><td>0.95</td><td>−40.1%</td><td>−39.1%</td><td>−40.1%</td><td>−31.2%</td></tr><tr><td>0.42 / 0.25</td><td>120</td><td>96.5 / 90.9</td><td>15.2</td><td>64.9</td><td>64.3</td><td>0.99</td><td>−43.2%</td><td>−41.7%</td><td>−35.6%</td><td>−33.4%</td></tr><tr><td>0.36 / 0.20</td><td>80</td><td>85.6 / 76.9</td><td>10.8</td><td>64.9</td><td>64.6</td><td>1.00</td><td>−35.0%</td><td>−34.6%</td><td>−35.0%</td><td>−27.8%</td></tr><tr><td>0.36 / 0.20</td><td>100</td><td>92.9 / 86.2</td><td>11.9</td><td>64.9</td><td>61.1</td><td>0.94</td><td>−39.0%</td><td>−38.2%</td><td>−39.0%</td><td>−30.9%</td></tr><tr><td>0.36 / 0.20</td><td>120</td><td>89.1 / 84.4</td><td>14.7</td><td>64.9</td><td>64.1</td><td>0.99</td><td>−41.9%</td><td>−40.7%</td><td>−35.1%</td><td>−33.1%</td></tr><tr><td>0.36 / 0.30</td><td>80</td><td>90.7 / 80.5</td><td>12.9</td><td>64.9</td><td>65.6</td><td>1.01</td><td>−36.2%</td><td>−36.0%</td><td>−36.2%</td><td>−28.7%</td></tr><tr><td>0.36 / 0.30</td><td>100</td><td>99.9 / 91.7</td><td>13.9</td><td>64.9</td><td>61.5</td><td>0.95</td><td>−40.0%</td><td>−39.0%</td><td>−40.0%</td><td>−31.2%</td></tr><tr><td>0.36 / 0.30</td><td>120</td><td>96.7 / 90.7</td><td>16.8</td><td>64.9</td><td>64.4</td><td>0.99</td><td>−43.4%</td><td>−41.6%</td><td>−35.8%</td><td>−33.4%</td></tr></tbody></table>
+<p>Every case is in <a href="/runs/h3-tier-b/results.json">results.json</a>, written by the run script, with the synthetic start and end poses and the timing profile.</p>
+
+<h2>The synthetic stroke</h2>
+<ul class="plain">
+<li><strong>Moving joints:</strong> only the right arm moves, from the end of cocking (maximum external rotation) to impact. The torso, pelvis and legs are held still, so the energy from the legs and trunk that real serves use is absent.</li>
+<li><strong>Start:</strong> arm abducted 100°, external rotation 90° (the model's limit), elbow flexed 80°, 100° or 120°, forearm neutral, wrist extended 30°.</li>
+<li><strong>Impact:</strong> arm abducted 100° and flexed 20°, internal rotation 10°, elbow flexed 20°, forearm pronated 60°, wrist flexed 10°.</li>
+<li><strong>Timing:</strong> every joint follows q = q0 + Δ(3x² − x³)/2 with x = t/T: zero speed at the start and the highest speed at impact. These values are our design choices, not measurements.</li>
+<li><strong>Racket:</strong> a rigid rod 0.45 m long, fixed to the hand, with a mass of 0.30, 0.36 or 0.42 kg and its centre of mass 0.20, 0.25 or 0.30 m from the hand. These values bracket a range; we did not source a typical padel racket.</li>
+<li><strong>The limitation:</strong> external rotation at the start is 60° instead of 90°. The duration is shortened until the racket's speed at impact equals the baseline's.</li>
+</ul>
+
+<h2>Model, method and software</h2>
+<ul class="plain">
+<li><strong>Body:</strong> the Rajagopal et al. 2016 model, arms and racket only moving, from <a href="https://github.com/opensim-org/opensim-models">opensim-models</a> commit d9b05d4, under the MIT Use Agreement (<a href="https://simtk.org/projects/full_body">simtk.org/projects/full_body</a>). Its arms have torque actuators, not muscles. The elbow is a pin joint, so the whole varus moment shows as a joint reaction. In a real elbow, muscles, ligaments and bone share that moment.</li>
+<li><strong>Method:</strong> OpenSim's inverse dynamics solver gives the net moment at every joint. The model is then driven by those moments; its accelerations match the stroke to 3e-11. The elbow's off-axis reaction moment comes out about the axis perpendicular to the elbow's hinge and to the forearm, which we call varus here.</li>
+<li><strong>Software:</strong> OpenSim 4.6 (PyPI wheel, Apache 2.0, pinned by hash), Python 3.13.18 and numpy 2.5.5. The code is <code>sim/h3-tier-b</code> in the <a href="https://github.com/SovereignWebsite/Site__Health__Simulation">repository</a>. It ran 15 settings in 34 s on 15 December 2026.</li>
+<li><strong>Not used:</strong> the Seth et al. 2019 thoracoscapular shoulder model (CC BY 4.0) would add the scapula and muscles. Its files need a SimTK login, which this lab does not have.</li>
+</ul>
+
+<h2>What it shows and what it does not</h2>
+<ul class="plain">
+<li><strong>Shows:</strong> in this model, a stroke calibrated to Elliott's shoulder torque gives an elbow varus moment of about the same size at maximum external rotation, as Elliott found. It also shows that the effect of less external rotation depends on how speed is recovered.</li>
+<li><strong>Does not show:</strong> muscle forces, loads inside the joint, injury risk, a real padel or tennis stroke, the trunk's role, or anything about a particular person.</li>
+<li><strong>Next:</strong> a model with shoulder muscles (Seth et al. 2019, when its files are available; or MyoArm, Apache 2.0, labelled as unvalidated), and other compensation rules, such as speed recovered by the trunk.</li>
+</ul>
+
+<footer>
+<nav class="site-links" aria-label="About this site">
+  <a href="/start/">Start here</a>
+  <a href="/agents/">Use with your AI</a>
+  <a href="/admin/">How this site was made</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Simulation">github.com/SovereignWebsite/Site__Health__Simulation</a>.</footer>
+</main>
+</body>
+</html>

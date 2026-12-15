@@ -18,6 +18,17 @@ FRACTIONS = (0.0, 0.25, 0.5, 0.75, 1.0)
 
 def at(r, x): return r[round(x * (len(r) - 1))]
 
+def check_sign():
+    """The wrist sign convention (cl-1.google.dev gen 8, L3): with everything else still, accelerating the wrist into
+    flexion must need a positive wrist moment, and into extension a negative one."""
+    m, s = build(0.0, 0.25, 0.45)
+    still = dict((k, 0) for k in START)
+    up = serve(m, s, still, dict(still, wrist_flex_r=30), 0.2, n=2)[0]['wrist_flex']
+    down = serve(m, s, still, dict(still, wrist_flex_r=-30), 0.2, n=2)[0]['wrist_flex']
+    assert up > 0 > down, ('wrist sign convention', up, down)
+
+check_sign()
+
 t0 = time.time(); cases = []
 for mass in (0.0, 0.30, 0.36, 0.42):
     m, s = build(mass, 0.25, 0.45)
@@ -39,4 +50,5 @@ json.dump(dict(run='H3 v0.2 stage 1: synthetic backhand, no ball (sanity check)'
                profile='q = q0 + d (3x^2 - x^3)/2, x = t/T: every joint shares one timing, zero speed at the start, peak speed at impact',
                signs='wrist moment > 0 flexion, < 0 extension; elbow off-axis > 0 varus, < 0 valgus', total_run_seconds=time.time() - t0, cases=cases),
           open(OUT, 'w'), indent=1)
+assert len(cases) == 16
 print(len(cases), 'cases ->', OUT)

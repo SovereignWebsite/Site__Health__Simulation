@@ -21,3 +21,15 @@ test('the headline numbers match results.json', () => {
   assert.ok(page.includes(`only ${f(n.startNone[1])} to ${f(n.startNone[0])} N m`));
   assert.ok(page.includes(`it is ${f(n.ref.wrist_moment_at['0.0'])} N m at the start and turns to flexion at ${Math.round(n.ref.first_flexion_fraction * 100)}%`));
 });
+
+// cl-1.google.dev gen 8, L3: the case count and every value are pinned, so an edit to results.json that the page
+// follows still fails. Regenerating with sim/h3-v0.2/backhand.py gives identical cases (checked in review).
+import { createHash } from 'node:crypto';
+test('results.json: 16 cases, with every value pinned', () => {
+  assert.equal(R.cases.length, 16);
+  assert.equal(createHash('sha256').update(JSON.stringify(R.cases)).digest('hex'), 'd155a7b7eb4a39166f1fa4a5cdb18bbdb5bebed8b5fcec211e02e2aaf84db548');
+});
+test('the page states the timing-profile limitation and the recorded check', () => {
+  assert.match(page, /zero acceleration at impact/);
+  assert.ok(page.includes('3fe507c'));
+});

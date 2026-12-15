@@ -54,19 +54,20 @@
   </nav>
 </header>
 <main id="main">
-<div class="mark">Run H3, version 0.2, stage 1: synthetic backhand, no ball (15 Dec 2026)</div>
+<div class="mark">Run H3, version 0.2, stage 1: synthetic backhand, no ball (15 Dec 2026, revised after code review)</div>
 <h1>Tennis and padel elbow: a backhand without a ball. Not fit yet</h1>
 <p class="note"><strong>A model, not a diagnosis.</strong> This uses a generic adult model and a <strong>synthetic stroke that we designed</strong>, not a recorded one. It is information, not medical advice, and uses no person's data. It gives <strong>net joint moments</strong> from inverse dynamics, <strong>not muscle forces</strong>: the model's arm is driven by ideal torques.</p>
 
 <h2>The question</h2>
 <p>Lateral elbow pain in racket sports ("tennis elbow") is tied to the wrist extensor muscles, especially ECRB. A simulation of the backhand linked novice technique to "substantial eccentric contractions" of ECRB (<a href="https://doi.org/10.1016/s0268-0033(98)90097-3">Riek et al. 1999</a>). Professionals extended the wrist after impact, while players with tennis elbow flexed it (Knudson and Blackwell 1997, International Journal of Sports Medicine 18(2), pages 79 to 82, DOI 10.1055/s-2007-972599; not linked because its publisher refuses our link checker). In padel, the elbow is the most common injury site (<a href="https://doi.org/10.1136/bmjsem-2023-001607">Dahmen et al. 2023</a>). This model cannot give ECRB force. It can give the net wrist extension moment, which the extensors must at least supply when no flexors co-contract.</p>
-<p><strong>The check we set before running:</strong> the baseline backhand must need a net wrist extension moment around impact, where the literature places the load. If it does not, the stroke is not fit, and the variants mean nothing.</p>
+<p><strong>The check, as recorded before running</strong> (in the plan, <a href="https://github.com/SovereignWebsite/Site__Agent__Health/blob/3fe507c/site/factory/dinis-cruz/cl-1/health.simulation/h3-v0.2-plan.md">Site__Agent__Health 3fe507c</a>, 15 December 2026 23:02Z, before the first run): "both the extension moment and its timing in the backhand must be physically sensible. In particular, the wrist extension moment should be needed while the wrist is held extended near impact. If the baseline stroke cannot produce a net extension moment at all, the run is reported as not fit." The stroke does produce an extension moment, early in the swing, so the last sentence alone would not fail it. It fails the timing part: no extension moment near impact. "Near impact" was not defined in advance. Here it means at impact and the last tenth of the swing before it, where the "extended" cases have already turned to flexion (from 86% to 89% of the swing).</p>
 
 <h2>Result: not fit, because the model has no ball</h2>
 <ul class="plain">
 <li><strong>Early in the swing:</strong> the net wrist moment is an extension moment with every racket: −16.1 to −53.5 N m at the start, falling through the swing. Example: with a 0.36 kg racket over 150 ms, it is −20.8 N m at the start and turns to flexion at 86% of the swing.</li>
 <li><strong>At impact:</strong> the moment is flexion with every racket. With the wrist held extended it is +1.2 to +2.8 N m; with the wrist flexing through impact it is +5.5 to +14.9 N m.</li>
-<li><strong>Why:</strong> the extension moment here comes from accelerating the racket early in the swing, not from the ball. In real play the extensors are loaded around and after ball contact. This model has no ball, so that load is missing.</li>
+<li><strong>Why, part 1: no ball.</strong> The extension moment here comes from accelerating the racket early in the swing, not from the ball. In real play the extensors are loaded around and after ball contact. This model has no ball, so that load is missing.</li>
+<li><strong>Why, part 2: the timing profile.</strong> Our profile has zero acceleration at impact for every joint, so the moment at impact is only gravity and velocity terms. The flexion moment at impact is therefore partly by construction, not only an effect of the missing ball. Version 0.2b will use a profile that is still accelerating at impact.</li>
 <li><strong>Size of the early moment:</strong> most of it is our design. Every joint shares one timing, and the profile has its highest acceleration at the start. A real stroke builds up differently.</li>
 <li><strong>Without a racket</strong>, the start moment is only −3.8 to −9.2 N m. The racket's mass is most of the early load.</li>
 <li><strong>So, for tennis or padel elbow: not fit.</strong> The variants (racket mass, wrist technique) are shown for completeness, not as findings.</li>
@@ -84,7 +85,7 @@
 <li><strong>Impact:</strong> arm flexed 70° and abducted 30°, external rotation 30°, elbow flexed 10°, forearm unchanged. The wrist is extended 20° ("extended") or flexed 10° ("flexing").</li>
 <li><strong>Timing:</strong> every joint follows q = q0 + Δ(3x² − x³)/2 with x = t/T, over T of 100 or 150 ms.</li>
 <li><strong>Racket:</strong> a rigid rod 0.45 m long, welded to the hand, with its centre of mass 0.25 m from the wrist centre. Its mass is 0, 0.30, 0.36 or 0.42 kg, a bracket we did not source.</li>
-<li><strong>Signs:</strong> <code>wrist_flex_r</code> positive is flexion, which we checked by posing the model. A negative net wrist moment is therefore an extension moment.</li>
+<li><strong>Signs:</strong> <code>wrist_flex_r</code> positive is flexion and <code>wrist_dev_r</code> positive is ulnar deviation, both checked by posing the model. A negative net wrist moment is therefore an extension moment. The run script also checks the sign: accelerating the wrist alone into flexion must need a positive moment.</li>
 </ul>
 
 <h2>Model and software</h2>

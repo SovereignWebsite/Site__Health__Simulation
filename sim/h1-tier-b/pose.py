@@ -25,6 +25,7 @@ def state_for(m, s, ankle, knee, hip, ground_heel, tilt=None):
     q['pelvis_tx'] -= heel[0] - ground_heel[0]; q['pelvis_ty'] -= heel[1] - ground_heel[1]
     setq(m, s, q)
     return q
+# 'heel' below is the calcaneus body origin, used as the heel point (cl-1.google.dev T1B-6).
 def measures(m, s):
     b = m.getBodySet(); j = m.getJointSet()
     heel = vec(b.get('calcn_r').getPositionInGround(s)); toes = vec(b.get('toes_r').getPositionInGround(s))

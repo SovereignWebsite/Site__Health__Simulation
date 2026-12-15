@@ -1,5 +1,5 @@
 // H1 Tier A page: redraws two stick figures from the planar squat model. No data leaves the page.
-import { pose, PROVISIONAL } from '../../lab/planar-squat.mjs';
+import { squat, PROVISIONAL } from '../../lab/planar-squat.mjs';
 
 const REF = 46.6;
 const $ = (id) => document.getElementById(id);
@@ -22,14 +22,15 @@ function draw(svg, cap, df, params, depth) {
   svg.replaceChildren();
   line(svg, { x: -0.5, y: 0 }, { x: 0.35, y: 0 }, 'floor');
   line(svg, { x: -0.05, y: 0 }, { x: PROVISIONAL.forefoot, y: 0 });
-  const p = pose(df, depth, params);
+  const p = squat(df, depth, params);
   if (!p.feasible) { cap.textContent = `${f(df)}°: not reachable (${p.reason})`; if (p.knee) line(svg, { x: 0, y: 0 }, p.knee); return p; }
   const { ankle, knee, hip, com } = p.joints;
   line(svg, ankle, knee); line(svg, knee, hip); line(svg, hip, com);
   dot(svg, com, 0.02);
-  cap.textContent = `${f(df)}°: knee ${f(p.kneeFlexion)}°, hip ${f(p.hipFlexion)}°, trunk lean ${f(p.trunkLean)}°`;
+  cap.textContent = `limit ${f(df)}°, used ${f(p.ankleDorsiflexion)}°: knee ${f(p.kneeFlexion)}°, hip ${f(p.hipFlexion)}°, trunk lean ${f(p.trunkLean)}°`;
   return p;
 }
+let timer;
 function update() {
   const df = +$('df').value, depth = +$('depth').value;
   const params = { shank: PROVISIONAL.shank, thigh: PROVISIONAL.thigh, trunkCom: +$('com').value, balanceX: +$('bal').value };
@@ -37,9 +38,11 @@ function update() {
   $('com-out').value = params.trunkCom.toFixed(2); $('bal-out').value = params.balanceX.toFixed(2);
   const a = draw($('fig-ref'), $('cap-ref'), REF, params, depth);
   const b = draw($('fig-lim'), $('cap-lim'), df, params, depth);
-  $('live').textContent = a.feasible && b.feasible
+  const summary = a.feasible && b.feasible
     ? `Against the reference: trunk lean ${b.trunkLean >= a.trunkLean ? '+' : ''}${f(b.trunkLean - a.trunkLean)}°, knee flexion ${b.kneeFlexion >= a.kneeFlexion ? '+' : ''}${f(b.kneeFlexion - a.kneeFlexion)}°.`
     : 'At least one pose is not reachable at this depth with these assumptions.';
+  clearTimeout(timer);
+  timer = setTimeout(() => { $('live').textContent = summary; }, 400); // spoken once the slider settles (SIM-5)
 }
 for (const id of ['df', 'depth', 'com', 'bal']) $(id).addEventListener('input', update);
 update();

@@ -6,7 +6,8 @@
   "angles": "deg",
   "shoulder_flex_Nm": "N m, flexion positive",
   "shoulder_add_Nm": "N m, adduction positive (abduction negative)",
-  "shoulder_rot_Nm": "N m, internal rotation positive"
+  "shoulder_rot_Nm": "N m, internal rotation positive",
+  "axes": "moments are about the model coordinate (Euler-sequence) axes of arm_flex_r, arm_add_r and arm_rot_r, not anatomical components"
  },
  "racket_mass_kg": 0.36,
  "racket_com_m": 0.25,

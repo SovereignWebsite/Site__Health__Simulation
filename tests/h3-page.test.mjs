@@ -23,7 +23,7 @@ test('signs hold in every case: varus and internal rotation at maximum external 
 test('the headline numbers in the text match results.json', () => {
   assert.ok(page.includes(`${n2(g.ratio[0])} to ${n2(g.ratio[1])} times`));
   assert.ok(page.includes(`peaking at ${n1(g.valgus[1])} to ${n1(g.valgus[0])} N m`));
-  assert.ok(page.includes(`external rotation moment (${n1(g.erPeak[1])} to ${n1(g.erPeak[0])} N m)`));
+  assert.ok(page.includes(`external rotation moment peaking at ${n1(g.erPeak[1])} to ${n1(g.erPeak[0])} N m`));
   assert.ok(page.includes(`${n1(g.dIr[1])}% to ${n1(g.dIr[0])}% lower`));
   assert.ok(page.includes(`${n1(g.dVarus[1])}% to ${n1(g.dVarus[0])}% lower`));
   assert.ok(page.includes(`${n1(g.dValgus[1])}% to ${n1(g.dValgus[0])}% lower`));

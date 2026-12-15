@@ -1,0 +1,370 @@
+{
+ "run": "H3 v0.2 stage 1: synthetic backhand, no ball (sanity check)",
+ "opensim": "version 4.6-2026-06-22-85aaf64, build date 18:15:41 Jun 22 2026",
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "model": "Rajagopal2016.osim from opensim-org/opensim-models d9b05d4 (MIT Use Agreement, https://simtk.org/projects/full_body)",
+ "synthetic_start": {
+  "arm_flex_r": 60,
+  "arm_add_r": 40,
+  "arm_rot_r": 30,
+  "elbow_flex_r": 30,
+  "pro_sup_r": 70,
+  "wrist_flex_r": 0,
+  "wrist_dev_r": 0
+ },
+ "synthetic_end": {
+  "arm_flex_r": 70,
+  "arm_add_r": -30,
+  "arm_rot_r": -30,
+  "elbow_flex_r": 10,
+  "pro_sup_r": 70,
+  "wrist_flex_r": -20,
+  "wrist_dev_r": 0
+ },
+ "variants": {
+  "wrist_extended": -20,
+  "wrist_flexing": 10
+ },
+ "profile": "q = q0 + d (3x^2 - x^3)/2, x = t/T: every joint shares one timing, zero speed at the start, peak speed at impact",
+ "signs": "wrist moment > 0 flexion, < 0 extension; elbow off-axis > 0 varus, < 0 valgus",
+ "total_run_seconds": 5.783295631408691,
+ "cases": [
+  {
+   "racket_mass_kg": 0.0,
+   "racket_com_m": 0.25,
+   "duration_s": 0.15,
+   "variant": "wrist_extended",
+   "wrist_moment_at": {
+    "0.0": -4.068476334315066,
+    "0.25": -2.913093546927513,
+    "0.5": -1.5571500905588338,
+    "0.75": -0.3980802539129338,
+    "1.0": 0.07751607651225828
+   },
+   "wrist_extension_peak": -4.068476334315066,
+   "wrist_flexion_peak": 0.07751607651225828,
+   "first_flexion_fraction": 0.93,
+   "elbow_varus_peak": 4.3066258467122,
+   "elbow_valgus_peak": -26.194300787258307,
+   "racket_head_speed_at_impact": null,
+   "hand_speed_at_impact": 6.746000796797943,
+   "max_accel_error_rad_s2": 1.6768808563938364e-12
+  },
+  {
+   "racket_mass_kg": 0.0,
+   "racket_com_m": 0.25,
+   "duration_s": 0.15,
+   "variant": "wrist_flexing",
+   "wrist_moment_at": {
+    "0.0": -3.826825374449738,
+    "0.25": -2.6827543461574694,
+    "0.5": -1.093035096492127,
+    "0.75": 0.5942847957867027,
+    "1.0": 1.4484011206788758
+   },
+   "wrist_extension_peak": -3.826825374449738,
+   "wrist_flexion_peak": 1.4484011206788758,
+   "first_flexion_fraction": 0.66,
+   "elbow_varus_peak": 3.663488993965404,
+   "elbow_valgus_peak": -25.540760521619635,
+   "racket_head_speed_at_impact": null,
+   "hand_speed_at_impact": 6.746000796797943,
+   "max_accel_error_rad_s2": 1.6768808563938364e-12
+  },
+  {
+   "racket_mass_kg": 0.0,
+   "racket_com_m": 0.25,
+   "duration_s": 0.1,
+   "variant": "wrist_extended",
+   "wrist_moment_at": {
+    "0.0": -9.228892507751615,
+    "0.25": -6.644671853754479,
+    "0.5": -3.6233789589260104,
+    "0.75": -1.0501328723281056,
+    "1.0": -0.034413020754260504
+   },
+   "wrist_extension_peak": -9.228892507751615,
+   "wrist_flexion_peak": -0.034413020754260504,
+   "first_flexion_fraction": null,
+   "elbow_varus_peak": 9.356496377479688,
+   "elbow_valgus_peak": -57.60368307585309,
+   "racket_head_speed_at_impact": null,
+   "hand_speed_at_impact": 10.119001195196914,
+   "max_accel_error_rad_s2": 2.8990143619012088e-12
+  },
+  {
+   "racket_mass_kg": 0.0,
+   "racket_com_m": 0.25,
+   "duration_s": 0.1,
+   "variant": "wrist_flexing",
+   "wrist_moment_at": {
+    "0.0": -8.685177848054629,
+    "0.25": -6.126299432884169,
+    "0.5": -2.584625641715909,
+    "0.75": 1.1619962719857282,
+    "1.0": 3.011210062088307
+   },
+   "wrist_extension_peak": -8.685177848054629,
+   "wrist_flexion_peak": 3.011210062088307,
+   "first_flexion_fraction": 0.67,
+   "elbow_varus_peak": 7.88066261380113,
+   "elbow_valgus_peak": -56.13321747816609,
+   "racket_head_speed_at_impact": null,
+   "hand_speed_at_impact": 10.119001195196914,
+   "max_accel_error_rad_s2": 2.8421709430404007e-12
+  },
+  {
+   "racket_mass_kg": 0.3,
+   "racket_com_m": 0.25,
+   "duration_s": 0.15,
+   "variant": "wrist_extended",
+   "wrist_moment_at": {
+    "0.0": -18.049859901066256,
+    "0.25": -13.003293919830924,
+    "0.5": -6.993059780558933,
+    "0.75": -1.5387136186057058,
+    "1.0": 1.1870096575192284
+   },
+   "wrist_extension_peak": -18.049859901066256,
+   "wrist_flexion_peak": 1.1870096575192284,
+   "first_flexion_fraction": 0.86,
+   "elbow_varus_peak": 11.99165144681803,
+   "elbow_valgus_peak": -48.11764431285239,
+   "racket_head_speed_at_impact": 13.007852757819023,
+   "hand_speed_at_impact": 6.746000796797943,
+   "max_accel_error_rad_s2": 2.2168933355715126e-12
+  },
+  {
+   "racket_mass_kg": 0.3,
+   "racket_com_m": 0.25,
+   "duration_s": 0.15,
+   "variant": "wrist_flexing",
+   "wrist_moment_at": {
+    "0.0": -16.145782828698763,
+    "0.25": -11.410776884192241,
+    "0.5": -4.908401278305153,
+    "0.75": 1.9964906678228327,
+    "1.0": 5.483235741861232
+   },
+   "wrist_extension_peak": -16.145782828698763,
+   "wrist_flexion_peak": 5.483235741861232,
+   "first_flexion_fraction": 0.68,
+   "elbow_varus_peak": 7.834560193235765,
+   "elbow_valgus_peak": -44.98445534118096,
+   "racket_head_speed_at_impact": 12.827839399138208,
+   "hand_speed_at_impact": 6.746000796797943,
+   "max_accel_error_rad_s2": 2.5011104298755527e-12
+  },
+  {
+   "racket_mass_kg": 0.3,
+   "racket_com_m": 0.25,
+   "duration_s": 0.1,
+   "variant": "wrist_extended",
+   "wrist_moment_at": {
+    "0.0": -40.86713179228468,
+    "0.25": -29.56480089529251,
+    "0.5": -16.14256566793013,
+    "0.75": -3.988392135532374,
+    "1.0": 1.9592164366212246
+   },
+   "wrist_extension_peak": -40.86713179228468,
+   "wrist_flexion_peak": 1.9592164366212246,
+   "first_flexion_fraction": 0.89,
+   "elbow_varus_peak": 26.50583151467825,
+   "elbow_valgus_peak": -106.26064797147339,
+   "racket_head_speed_at_impact": 19.511779136728528,
+   "hand_speed_at_impact": 10.119001195196914,
+   "max_accel_error_rad_s2": 5.6843418860808015e-12
+  },
+  {
+   "racket_mass_kg": 0.3,
+   "racket_com_m": 0.25,
+   "duration_s": 0.1,
+   "variant": "wrist_flexing",
+   "wrist_moment_at": {
+    "0.0": -36.58295837945782,
+    "0.25": -25.981265407768575,
+    "0.5": -11.470843408059775,
+    "0.75": 3.895310080246292,
+    "1.0": 11.493283954762415
+   },
+   "wrist_extension_peak": -36.58295837945782,
+   "wrist_flexion_peak": 11.493283954762415,
+   "first_flexion_fraction": 0.68,
+   "elbow_varus_peak": 17.05432431359511,
+   "elbow_valgus_peak": -99.21097278521262,
+   "racket_head_speed_at_impact": 19.24175909870731,
+   "hand_speed_at_impact": 10.119001195196914,
+   "max_accel_error_rad_s2": 5.7980287238024175e-12
+  },
+  {
+   "racket_mass_kg": 0.36,
+   "racket_com_m": 0.25,
+   "duration_s": 0.15,
+   "variant": "wrist_extended",
+   "wrist_moment_at": {
+    "0.0": -20.846136614375055,
+    "0.25": -15.021333853046086,
+    "0.5": -8.080242761761406,
+    "0.75": -1.766846438697889,
+    "1.0": 1.4088965498547625
+   },
+   "wrist_extension_peak": -20.846136614375055,
+   "wrist_flexion_peak": 1.4088965498547625,
+   "first_flexion_fraction": 0.86,
+   "elbow_varus_peak": 13.528666010089646,
+   "elbow_valgus_peak": -52.50231326731005,
+   "racket_head_speed_at_impact": 13.007852757819023,
+   "hand_speed_at_impact": 6.746000796797943,
+   "max_accel_error_rad_s2": 3.353761712787673e-12
+  },
+  {
+   "racket_mass_kg": 0.36,
+   "racket_com_m": 0.25,
+   "duration_s": 0.15,
+   "variant": "wrist_flexing",
+   "wrist_moment_at": {
+    "0.0": -18.60957431950713,
+    "0.25": -13.156381282315909,
+    "0.5": -5.671475973199242,
+    "0.75": 2.276924392790073,
+    "1.0": 6.290186646386546
+   },
+   "wrist_extension_peak": -18.60957431950713,
+   "wrist_flexion_peak": 6.290186646386546,
+   "first_flexion_fraction": 0.68,
+   "elbow_varus_peak": 8.668766733400975,
+   "elbow_valgus_peak": -48.873194554430945,
+   "racket_head_speed_at_impact": 12.827839399138208,
+   "hand_speed_at_impact": 6.746000796797943,
+   "max_accel_error_rad_s2": 2.5579538487363607e-12
+  },
+  {
+   "racket_mass_kg": 0.36,
+   "racket_com_m": 0.25,
+   "duration_s": 0.1,
+   "variant": "wrist_extended",
+   "wrist_moment_at": {
+    "0.0": -47.194779649098066,
+    "0.25": -34.14882638552769,
+    "0.5": -18.646405356936476,
+    "0.75": -4.576057819268889,
+    "1.0": 2.3579157243981395
+   },
+   "wrist_extension_peak": -47.194779649098066,
+   "wrist_flexion_peak": 2.3579157243981395,
+   "first_flexion_fraction": 0.89,
+   "elbow_varus_peak": 29.935719789431488,
+   "elbow_valgus_peak": -115.99204151160991,
+   "racket_head_speed_at_impact": 19.511779136728528,
+   "hand_speed_at_impact": 10.119001195196914,
+   "max_accel_error_rad_s2": 6.16751094639767e-12
+  },
+  {
+   "racket_mass_kg": 0.36,
+   "racket_com_m": 0.25,
+   "duration_s": 0.1,
+   "variant": "wrist_flexing",
+   "wrist_moment_at": {
+    "0.0": -42.16251448564523,
+    "0.25": -29.952258356408056,
+    "0.5": -13.248090243024386,
+    "0.75": 4.4419560806584375,
+    "1.0": 13.18966268894713
+   },
+   "wrist_extension_peak": -42.16251448564523,
+   "wrist_flexion_peak": 13.18966268894713,
+   "first_flexion_fraction": 0.69,
+   "elbow_varus_peak": 18.88903932925396,
+   "elbow_valgus_peak": -107.82652440763188,
+   "racket_head_speed_at_impact": 19.24175909870731,
+   "hand_speed_at_impact": 10.119001195196914,
+   "max_accel_error_rad_s2": 5.343281372915953e-12
+  },
+  {
+   "racket_mass_kg": 0.42,
+   "racket_com_m": 0.25,
+   "duration_s": 0.15,
+   "variant": "wrist_extended",
+   "wrist_moment_at": {
+    "0.0": -23.64241332768386,
+    "0.25": -17.03937378626124,
+    "0.5": -9.167425742963884,
+    "0.75": -1.9949792587900717,
+    "1.0": 1.6307834421902976
+   },
+   "wrist_extension_peak": -23.64241332768386,
+   "wrist_flexion_peak": 1.6307834421902976,
+   "first_flexion_fraction": 0.86,
+   "elbow_varus_peak": 15.065680573361275,
+   "elbow_valgus_peak": -56.88698222176772,
+   "racket_head_speed_at_impact": 13.007852757819023,
+   "hand_speed_at_impact": 6.746000796797943,
+   "max_accel_error_rad_s2": 3.460343123151688e-12
+  },
+  {
+   "racket_mass_kg": 0.42,
+   "racket_com_m": 0.25,
+   "duration_s": 0.15,
+   "variant": "wrist_flexing",
+   "wrist_moment_at": {
+    "0.0": -21.0733658103155,
+    "0.25": -14.901985680439576,
+    "0.5": -6.434550668093331,
+    "0.75": 2.557358117757315,
+    "1.0": 7.097137550911861
+   },
+   "wrist_extension_peak": -21.0733658103155,
+   "wrist_flexion_peak": 7.097137550911861,
+   "first_flexion_fraction": 0.68,
+   "elbow_varus_peak": 9.502973273566184,
+   "elbow_valgus_peak": -52.76193376768093,
+   "racket_head_speed_at_impact": 12.827839399138208,
+   "hand_speed_at_impact": 6.746000796797943,
+   "max_accel_error_rad_s2": 2.7284841053187847e-12
+  },
+  {
+   "racket_mass_kg": 0.42,
+   "racket_com_m": 0.25,
+   "duration_s": 0.1,
+   "variant": "wrist_extended",
+   "wrist_moment_at": {
+    "0.0": -53.52242750591144,
+    "0.25": -38.73285187576287,
+    "0.5": -21.15024504594283,
+    "0.75": -5.1637235030054045,
+    "1.0": 2.7566150121750486
+   },
+   "wrist_extension_peak": -53.52242750591144,
+   "wrist_flexion_peak": 2.7566150121750486,
+   "first_flexion_fraction": 0.89,
+   "elbow_varus_peak": 33.36560806418473,
+   "elbow_valgus_peak": -125.72343505174634,
+   "racket_head_speed_at_impact": 19.511779136728528,
+   "hand_speed_at_impact": 10.119001195196914,
+   "max_accel_error_rad_s2": 7.503331289626658e-12
+  },
+  {
+   "racket_mass_kg": 0.42,
+   "racket_com_m": 0.25,
+   "duration_s": 0.1,
+   "variant": "wrist_flexing",
+   "wrist_moment_at": {
+    "0.0": -47.74207059183262,
+    "0.25": -33.92325130504755,
+    "0.5": -15.025337077988995,
+    "0.75": 4.988602081070584,
+    "1.0": 14.886041423131854
+   },
+   "wrist_extension_peak": -47.74207059183262,
+   "wrist_flexion_peak": 14.886041423131854,
+   "first_flexion_fraction": 0.69,
+   "elbow_varus_peak": 20.723754344912813,
+   "elbow_valgus_peak": -116.44207603005104,
+   "racket_head_speed_at_impact": 19.24175909870731,
+   "hand_speed_at_impact": 10.119001195196914,
+   "max_accel_error_rad_s2": 6.0254023992456496e-12
+  }
+ ]
+}

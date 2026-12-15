@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H2: lumbar flexion in a forward bend</title>
+<meta name="description" content="Run H2, Tier A: what a planar model on the Rajagopal 2016 body says about reduced lumbar flexion in a forward bend. Reference body, not medical advice.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simulation">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://simulation.health.sovereignweb.site/runs/h2-tier-a/">
+<meta property="og:title" content="H2: lumbar flexion in a forward bend">
+<meta property="og:description" content="Run H2, Tier A: what a planar model on the Rajagopal 2016 body says about reduced lumbar flexion in a forward bend. Reference body, not medical advice.">
+<meta property="og:image" content="https://simulation.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simulation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="H2: lumbar flexion in a forward bend">
+<meta name="twitter:description" content="Run H2, Tier A: what a planar model on the Rajagopal 2016 body says about reduced lumbar flexion in a forward bend. Reference body, not medical advice.">
+<meta name="twitter:image" content="https://simulation.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://simulation.health.sovereignweb.site/runs/h2-tier-a/">
+<link rel="stylesheet" href="/assets/css/run.css">
+<script type="module" src="/runs/h2-tier-a/page.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top">
+  <a class="name" href="/">Simulation</a>
+  <nav class="own" aria-label="This site">
+    <a href="/start/">Start here</a>
+    <a href="/agents/">Use with your AI</a>
+  </nav>
+</header>
+<main id="main">
+<div class="mark">Run H2, Tier A, version 0.1 (15 Dec 2026)</div>
+<h1>Reduced lumbar flexion in a forward bend</h1>
+<p class="note"><strong>A model, not a diagnosis.</strong> This is a model of one reference body with stated assumptions. It is information, not medical advice. It uses no person's data. It computes angles and <strong>quasi-static net joint moments</strong> (the weight above a joint times its lever arm). It does not compute muscle forces, spinal compression or shear.</p>
+
+<h2>The hypothesis</h2>
+<ul class="plain">
+<li><strong>Limitation:</strong> the lumbar spine flexes less during a forward bend.</li>
+<li><strong>Activity:</strong> standing, bending forward to bring the wrists to a fixed height, with the arms hanging.</li>
+<li><strong>Expected direction (literature):</strong> the hips take a larger share of the bend. The lumbar contribution "is smaller in people with low back pain" (<a href="https://doi.org/10.1080/17536146.2016.1241525">Vazirian et al. 2016</a>), and people with low back pain have, on average, "reduced lumbar ROM" (<a href="https://doi.org/10.1186/1471-2474-15-229">Laird et al. 2014</a>). On load, a model study found that measured lumbopelvic ratios gave "near-optimal (minimal) L5-S1 compression forces" (<a href="https://doi.org/10.1016/j.clinbiomech.2013.10.021">Tafazzol et al. 2014</a>), so moving away from the usual ratio might raise spinal load. Testing that needs muscle forces, which Tier A does not have.</li>
+<li><strong>How we would know it is wrong:</strong> the hip angle does not rise as lumbar flexion falls. Or the result changes direction when the balance point moves.</li>
+</ul>
+
+<h2>Result</h2>
+<p><strong>In this model, less lumbar flexion means more hip flexion, a pelvis further behind the ankles, a more plantarflexed ankle and a larger hip moment at the same reach.</strong> With the wrists at 0.30 m, going from 60° to 30° of lumbar flexion adds 24° of hip flexion and about 20 N m (14%) of hip moment. This held at every reach height and balance point tested.</p>
+<p><strong>Back (lumbar) net moment: inconclusive.</strong> It changes by only a few percent, and its direction depends on the reach height. From 60° to 30° it changes by −2.3 N m at 0.50 m, +3.2 N m at 0.30 m and +13.6 N m at 0.10 m. A net moment is not spinal compression either, so this run says nothing about whether a stiff lower back carries more or less load. That question needs Tier B, a musculoskeletal model with muscles.</p>
+<p>At low reach heights, little lumbar flexion makes the target unreachable within the model's hip range (120°) with the knees straight and balance kept. A person would bend the knees; this rule only bends them after the hip reaches 120°.</p>
+<table tabindex="0"><caption>Wrists at 0.50 m above the floor, centre of mass over the middle of the foot (0.041 m in front of the ankle)</caption><thead><tr><th>Lumbar flexion (°)</th><th>Hip flexion (°)</th><th>Knee flexion (°)</th><th>Ankle (°)</th><th>Hip behind ankle (cm)</th><th>Back moment (N m)</th><th>Hip moment (N m)</th></tr></thead><tbody><tr><td>60</td><td>35.1</td><td>0.0</td><td>-11.5</td><td>15.0</td><td>109.9</td><td>119.8</td></tr><tr><td>45</td><td>49.5</td><td>0.0</td><td>-13.1</td><td>17.2</td><td>109.1</td><td>133.0</td></tr><tr><td>30</td><td>62.7</td><td>0.0</td><td>-14.3</td><td>18.9</td><td>107.6</td><td>143.5</td></tr><tr><td>15</td><td>74.9</td><td>0.0</td><td>-15.2</td><td>20.2</td><td>105.4</td><td>151.3</td></tr><tr><td>0</td><td>86.3</td><td>0.0</td><td>-15.8</td><td>21.0</td><td>102.5</td><td>156.1</td></tr></tbody></table>
+<table tabindex="0"><caption>Wrists at 0.30 m above the floor, centre of mass over the middle of the foot (0.041 m in front of the ankle)</caption><thead><tr><th>Lumbar flexion (°)</th><th>Hip flexion (°)</th><th>Knee flexion (°)</th><th>Ankle (°)</th><th>Hip behind ankle (cm)</th><th>Back moment (N m)</th><th>Hip moment (N m)</th></tr></thead><tbody><tr><td>60</td><td>63.8</td><td>0.0</td><td>-14.4</td><td>19.1</td><td>107.7</td><td>144.5</td></tr><tr><td>45</td><td>76.1</td><td>0.0</td><td>-15.8</td><td>20.9</td><td>109.5</td><td>155.9</td></tr><tr><td>30</td><td>87.8</td><td>0.0</td><td>-16.9</td><td>22.4</td><td>110.9</td><td>164.8</td></tr><tr><td>15</td><td>99.0</td><td>0.0</td><td>-17.6</td><td>23.4</td><td>111.6</td><td>171.2</td></tr><tr><td>0</td><td>109.8</td><td>0.0</td><td>-18.1</td><td>24.0</td><td>111.6</td><td>174.9</td></tr></tbody></table>
+<table tabindex="0"><caption>Wrists at 0.10 m above the floor, centre of mass over the middle of the foot (0.041 m in front of the ankle)</caption><thead><tr><th>Lumbar flexion (°)</th><th>Hip flexion (°)</th><th>Knee flexion (°)</th><th>Ankle (°)</th><th>Hip behind ankle (cm)</th><th>Back moment (N m)</th><th>Hip moment (N m)</th></tr></thead><tbody><tr><td>60</td><td>90.2</td><td>0.0</td><td>-13.8</td><td>18.3</td><td>82.5</td><td>139.6</td></tr><tr><td>45</td><td>100.6</td><td>0.0</td><td>-15.2</td><td>20.1</td><td>89.9</td><td>151.2</td></tr><tr><td>30</td><td>110.8</td><td>0.0</td><td>-16.3</td><td>21.6</td><td>96.1</td><td>160.1</td></tr><tr><td>15</td><td colspan="6">not reachable: out of reach within the model's hip, knee and ankle ranges with balance kept</td></tr><tr><td>0</td><td colspan="6">not reachable: out of reach within the model's hip, knee and ankle ranges with balance kept</td></tr></tbody></table>
+<table tabindex="0"><caption>Sensitivity to the balance point: change from 60° to 30° of lumbar flexion, wrists at 0.30 m</caption><thead><tr><th>Balance point in front of the ankle (m)</th><th>Hip flexion (°)</th><th>Back moment (N m)</th><th>Hip moment (N m)</th></tr></thead><tbody><tr><td>0.00</td><td>+24.0</td><td>+2.7</td><td>+20.3</td></tr><tr><td>0.02</td><td>+24.0</td><td>+3.0</td><td>+20.3</td></tr><tr><td>0.04</td><td>+24.0</td><td>+3.2</td><td>+20.3</td></tr><tr><td>0.06</td><td>+24.0</td><td>+3.4</td><td>+20.3</td></tr><tr><td>0.08</td><td>+24.1</td><td>+3.5</td><td>+20.3</td></tr></tbody></table>
+
+<h2>Try it</h2>
+<p>Each figure redraws as you move a slider. Compare two amounts of lumbar flexion at the same reach.</p>
+<label for="la">Lumbar flexion, left figure (°)</label> <output id="la-out" for="la">60</output>
+<input id="la" type="range" min="0" max="60" step="1" value="60">
+<label for="lb">Lumbar flexion, right figure (°)</label> <output id="lb-out" for="lb">30</output>
+<input id="lb" type="range" min="0" max="60" step="1" value="30">
+<label for="wy">Wrist height above the floor (m)</label> <output id="wy-out" for="wy">0.30</output>
+<input id="wy" type="range" min="0.05" max="0.8" step="0.01" value="0.3">
+<label for="bx">Balance point in front of the ankle (m)</label> <output id="bx-out" for="bx">0.04</output>
+<input id="bx" type="range" min="-0.04" max="0.12" step="0.01" value="0.04">
+<div class="figs">
+<figure><svg id="fig-a" viewBox="-0.9 -1.5 1.4 1.6" role="img" aria-label="Forward bend, left figure"></svg><figcaption id="cap-a">Left</figcaption></figure>
+<figure><svg id="fig-b" viewBox="-0.9 -1.5 1.4 1.6" role="img" aria-label="Forward bend, right figure"></svg><figcaption id="cap-b">Right</figcaption></figure>
+</div>
+<p id="live" aria-live="polite"></p>
+
+<h2>What was assumed</h2>
+<ul class="plain">
+<li><strong>Body:</strong> the segment geometry and masses of the Rajagopal et al. 2016 full-body model (75.3 kg), from <a href="https://github.com/opensim-org/opensim-models">opensim-models</a> (commit d9b05d4, <code>Models/Rajagopal/Rajagopal2016.osim</code>, MIT Use Agreement, <a href="https://simtk.org/projects/full_body">simtk.org/projects/full_body</a>). It is a generic adult model, not a person.</li>
+<li><strong>Lumbar spine:</strong> one joint (the model's "back" joint between pelvis and torso), not five vertebrae. The thorax, head and neck move as one body. The lumbar flexion values are points on a scale; no normal range is claimed.</li>
+<li><strong>Knee:</strong> a pin joint at the femur offset; the model's coupled knee translations are ignored. Both sides move together. The arms hang straight down.</li>
+<li><strong>Floor and balance:</strong> the floor is at the heel (the calcaneus origin), and the feet stay flat. The whole-body centre of mass stays over a balance point; the default is the middle of the foot, from heel to the first toe joint, and the sensitivity table moves it.</li>
+<li><strong>Solver rule:</strong> the lumbar spine flexes by the chosen amount. The hip flexes as little as reaches the target, the knees stay straight until the hip reaches the model's 120° limit, and the ankle takes the least plantarflexed angle that keeps balance, within the model's range of −40° to 30°.</li>
+<li><strong>Not modelled:</strong> muscles, ligaments, intervertebral discs, spinal compression and shear, hamstring length, speed, and how a person actually chooses to move.</li>
+</ul>
+
+<h2>Model and version</h2>
+<p>A planar chain in <code>/lab/forward-bend.mjs</code>, version 0.1, written for this lab, with the model numbers in <code>/lab/rajagopal2016-planar.mjs</code>. Tests are in <code>tests/forward-bend.test.mjs</code>: masses sum to the model total, segment lengths are kept, the back moment matches a hand calculation, and the solver's rule is checked. Joint conventions follow the ISB recommendations (<a href="https://doi.org/10.1016/S0021-9290(01)00222-6">Wu et al. 2002</a>).</p>
+
+<h2>What it shows and what it does not</h2>
+<ul class="plain">
+<li><strong>Shows:</strong> where the movement goes (to the hips), how the body stays balanced (the pelvis moves back and the ankles plantarflex), and that the hip carries more of the upper body's weight as a moment.</li>
+<li><strong>Does not show:</strong> spinal load, risk of injury or pain, or what any real person does. A stiff lower back in a person comes with muscle and tissue changes this model does not have.</li>
+<li><strong>Next:</strong> Tier B in OpenSim with a lumbar spine model whose licence allows it, for muscle forces and joint reaction loads.</li>
+</ul>
+
+<footer>
+<nav class="site-links" aria-label="About this site">
+  <a href="/start/">Start here</a>
+  <a href="/agents/">Use with your AI</a>
+  <a href="/admin/">How this site was made</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Simulation">github.com/SovereignWebsite/Site__Health__Simulation</a>.</footer>
+</main>
+</body>
+</html>

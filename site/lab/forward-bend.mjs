@@ -5,7 +5,7 @@
 // origin on the floor under the ankle.
 import { R16 } from './rajagopal2016-planar.mjs';
 
-const G = 9.81;
+const G = 9.80665; // standard gravity
 const rad = (d) => (d * Math.PI) / 180;
 // Tilt a body-frame vector forward by `deg` (its top moves towards +x).
 const rot = ([x, y], deg) => { const c = Math.cos(rad(deg)), s = Math.sin(rad(deg)); return [x * c + y * s, -x * s + y * c]; };
@@ -42,11 +42,14 @@ export function body(q) {
   ];
   const mass = parts.reduce((s, p) => s + p[1], 0);
   const com = [parts.reduce((s, p) => s + p[1] * p[2][0], 0) / mass, parts.reduce((s, p) => s + p[1] * p[2][1], 0) / mass];
-  // Net static moment at a joint from the weight of everything above it (N m; positive: pulls forward into flexion).
+  // External static flexion moment at the back and at the hips (both hips together): the weight of every part above
+  // the joint times its forward lever arm (N m). Positive: the weight in front of the joint tends to flex it forward.
+  // (Knee and ankle are not reported: their sign conventions differ and this run does not use them.)
   const moment = (joint, minLevel) => G * parts.filter((p) => p[3] >= minLevel).reduce((s, p) => s + p[1] * (p[2][0] - joint[0]), 0);
   return {
     q, mass, com, joints: { ankle: A, knee: K, hip: H, back: B, shoulder: S, wrist: W, heel: C, mtp: T },
-    moments: { back: moment(B, 4), hip: moment(H, 3), knee: moment(K, 2), ankle: moment(A, 1) },
+    parts: parts.map(([name, m, c, level]) => ({ name, m, com: c, level })),
+    moments: { back: moment(B, 4), hip: moment(H, 3) },
   };
 }
 
@@ -54,7 +57,7 @@ export function body(q) {
 // bracket, then bisect inside it. Works without assuming f is monotone over the whole range. null if none.
 function firstCrossing(f, target, lo, hi, step = 1) {
   let a = lo, fa = f(a);
-  if (fa >= target) return Number.isNaN(fa) ? null : a;
+  if (fa >= target) return a;
   for (let b = Math.min(hi, lo + step); ; b = Math.min(hi, b + step)) {
     const fb = f(b);
     if (!Number.isNaN(fa) && !Number.isNaN(fb) && fb >= target) {
@@ -72,20 +75,19 @@ export function balance(q, balanceX) {
   return firstCrossing((a) => body({ ...q, ankle: a }).com[0], balanceX, lo, hi);
 }
 
-// The bend. The lumbar spine flexes by `lumbar`; the knees stay straight unless the hip reaches the model's
-// 120 degree limit; the ankle keeps the centre of mass over `balanceX` (the least plantarflexed angle that
+// The bend. The lumbar spine flexes by `lumbar`; the knees stay straight; the ankle keeps the centre of mass
+// over `balanceX` (the least plantarflexed angle that
 // does); the hip flexes, as little as reaches, until the wrists are at `wristHeight`. Returns the pose or { feasible: false, reason }.
 export function bend(lumbar, wristHeight, balanceX = (SUPPORT.heel + SUPPORT.mtp) / 2) {
   const at = (hip, knee) => { const q = { ankle: 0, knee, hip, lumbar }; const a = balance(q, balanceX); return a === null ? null : body({ ...q, ankle: a }); };
   const wristDrop = (hip, knee) => { const b = at(hip, knee); return b ? -b.joints.wrist[1] : NaN; };
-  const [, hipMax] = R16.range.hipFlexion; const [, kneeMax] = R16.range.kneeFlexion;
-  // First the hip (knees straight), then, at the hip limit, the knees: the least flexion that reaches.
+  const [, hipMax] = R16.range.hipFlexion;
+  // The hip flexes, as little as reaches, with the knees straight. Flexing the knees at the hip limit tilts the
+  // trunk back and raises the wrists in this chain, so it never helps here (cl-1.google.dev H2-1).
   const upright = wristDrop(0, 0);
   if (Number.isNaN(upright)) return { feasible: false, reason: 'cannot keep balance within the model\'s ankle range' };
   if (-wristHeight < upright) return { feasible: false, reason: 'the wrists are already below that height' };
   const h = firstCrossing((x) => wristDrop(x, 0), -wristHeight, 0, hipMax);
   if (h !== null) return { feasible: true, ...at(h, 0) };
-  const k = firstCrossing((x) => wristDrop(hipMax, x), -wristHeight, 0, kneeMax);
-  if (k !== null) return { feasible: true, ...at(hipMax, k) };
-  return { feasible: false, reason: 'out of reach within the model\'s hip, knee and ankle ranges with balance kept' };
+  return { feasible: false, reason: 'out of reach within the model\'s hip range (120 degrees) with straight knees and balance kept' };
 }

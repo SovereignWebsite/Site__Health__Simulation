@@ -22,14 +22,31 @@ test('segment lengths are kept in any pose', () => {
 test('static moments: upright back moment matches a hand calculation from the model numbers', () => {
   const u = body({ ankle: 0, knee: 0, hip: 0, lumbar: 0 });
   const sx = R16.shoulderInTorso[0], ex = sx + R16.elbowInHumerus[0], rx = ex + R16.radioulnarInUlna[0], wx = rx + R16.wristInRadius[0];
-  const hand = 9.81 * (R16.torso.m * R16.torso.com[0] + 2 * (R16.humerus.m * sx + R16.ulna.m * ex + R16.radius.m * rx + R16.hand.m * wx));
+  const hand = 9.80665 * (R16.torso.m * R16.torso.com[0] + 2 * (R16.humerus.m * sx + R16.ulna.m * ex + R16.radius.m * rx + R16.hand.m * wx));
   close(u.moments.back, hand, 1e-9);
-  const bent = body({ ankle: -10, knee: 0, hip: 70, lumbar: 30 });
-  assert.ok(bent.moments.hip > bent.moments.back && bent.moments.back > 0);
+  // Bent pose: an independent recomputation by cl-1.google.dev (review H2-3), g = 9.80665.
+  const p = bend(30, 0.30);
+  close(p.moments.back, 110.82, 0.01); close(p.moments.hip, 164.76, 0.01);
+});
+
+test('segment membership: the back carries the torso and arms, the hip adds the pelvis (H2-3)', () => {
+  const b = body({ ankle: -12, knee: 0, hip: 75, lumbar: 35 });
+  const lv = Object.fromEntries(b.parts.map((p) => [p.name, p.level]));
+  assert.deepEqual(b.parts.filter((p) => p.level >= 4).map((p) => p.name).sort(), ['hand', 'humerus', 'radius', 'torso', 'ulna']);
+  assert.equal(lv.pelvis, 3); assert.equal(lv.femur, 2); assert.equal(lv.patella, 2); assert.equal(lv.tibia, 1);
+  const g = 9.80665, lever = (set, j) => g * b.parts.filter((p) => set.includes(p.name)).reduce((s, p) => s + p.m * (p.com[0] - j[0]), 0);
+  close(b.moments.back, lever(['torso', 'humerus', 'ulna', 'radius', 'hand'], b.joints.back), 1e-9);
+  close(b.moments.hip, lever(['pelvis', 'torso', 'humerus', 'ulna', 'radius', 'hand'], b.joints.hip), 1e-9);
+  // Each centre of mass sits where its own body frame puts it, in this bent pose.
+  const tr = -12 - 0 + 75 + 35, rad = (d) => d * Math.PI / 180;
+  const torso = b.parts.find((p) => p.name === 'torso').com;
+  const [x, y] = R16.torso.com; close(torso[0], b.joints.back[0] + x * Math.cos(rad(tr)) + y * Math.sin(rad(tr)), 1e-12);
+  const femur = b.parts.find((p) => p.name === 'femur').com; const tt = -12 - 0;
+  close(femur[0], b.joints.hip[0] + R16.femur.com[1] * Math.sin(rad(tt)), 1e-12);
 });
 
 test('the centre of mass moves forward as the ankle dorsiflexes (balance bisection is valid)', () => {
-  for (const lumbar of [0, 30, 60]) for (const [hip, knee] of [[0, 0], [40, 0], [80, 0], [120, 0], [120, 60], [120, 120]]) {
+  for (const lumbar of [0, 30, 60]) for (const [hip, knee] of [[0, 0], [40, 0], [80, 0], [120, 0]]) {
     let prev = -Infinity;
     for (let a = -40; a <= 30; a += 1) { const x = body({ ankle: a, knee, hip, lumbar }).com[0]; assert.ok(x > prev, `${lumbar} ${hip} ${knee} ${a}`); prev = x; }
   }

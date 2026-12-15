@@ -27,7 +27,7 @@ function draw(svg, cap, lumbar, wy, bx) {
   line(svg, j.heel, j.mtp); line(svg, j.ankle, j.knee); line(svg, j.knee, j.hip); line(svg, j.hip, j.back);
   line(svg, j.back, j.shoulder); line(svg, j.shoulder, j.wrist);
   dot(svg, p.com, 0.025);
-  cap.textContent = `lumbar ${lumbar}°: hip ${f(p.q.hip)}°, knee ${f(p.q.knee)}°, ankle ${f(p.q.ankle)}°; back moment ${f(p.moments.back)} N m, hip moment ${f(p.moments.hip)} N m`;
+  cap.textContent = `lumbar ${lumbar}°: hip ${f(p.q.hip)}°, ankle ${f(p.q.ankle)}°; back moment ${f(p.moments.back)} N m, hip moment ${f(p.moments.hip)} N m`;
   return p;
 }
 let timer;

@@ -1,8 +1,11 @@
 # H3 Tier B v0.1, part of Site__Health__Simulation (cl-1.health.simulation@dinis), run offline.
-# A SYNTHETIC overhead stroke, designed here, not measured: net joint moments by inverse dynamics on the Rajagopal 2016 arms, plus the elbow's
+# A SYNTHETIC overhead stroke, designed here, not measured.
+# Sign conventions: shoulder_rot > 0 is an internal rotation moment; elbow_offaxis > 0 is varus.
+# net joint moments by inverse dynamics on the Rajagopal 2016 arms, plus the elbow's
 # off-axis (varus-valgus) reaction moment. Torso, pelvis and legs are held still; only the right arm moves.
 import opensim as osim, numpy as np, math, sys, json, time
 MODEL = sys.argv[1]
+RACKET_HALF = [0.0]  # half the racket length, set by build()
 ARM = ('arm_flex_r', 'arm_add_r', 'arm_rot_r', 'elbow_flex_r', 'pro_sup_r', 'wrist_flex_r', 'wrist_dev_r')
 
 def build(racket_mass, racket_com, racket_len):
@@ -10,6 +13,7 @@ def build(racket_mass, racket_com, racket_len):
     cs = m.getCoordinateSet()
     for i in range(cs.getSize()): cs.get(i).set_clamped(False)
     for c in ARM: cs.get(c).set_locked(False)  # the wrist is locked in the distributed model; the serve moves it
+    RACKET_HALF[0] = racket_len / 2
     if racket_mass > 0:
         I = racket_mass * racket_len ** 2 / 12  # slender rod about its centre, axes across the rod
         b = osim.Body('racket', racket_mass, osim.Vec3(0, 0, 0), osim.Inertia(I, 1e-6, I))
@@ -61,13 +65,15 @@ def serve(m, s, start, end, T, n=201):
         ep = elbow.getChildFrame().getPositionInGround(s)
         fa = np.array([wrist.get(i) - ep.get(i) for i in range(3)]); fa /= np.linalg.norm(fa)
         vv = np.cross(zc, fa); vv /= np.linalg.norm(vv)
-        tip = None
-        if m.getBodySet().contains('racket'):
-            v = m.getBodySet().get('racket').getVelocityInGround(s).get(1); tip = float(np.linalg.norm([v.get(i) for i in range(3)]))
+        com_v = head_v = None
+        if m.getBodySet().contains('racket'):  # racket centre of mass, and its head end (half a length further out)
+            rk = m.getBodySet().get('racket')
+            v = rk.getVelocityInGround(s).get(1); com_v = float(np.linalg.norm([v.get(i) for i in range(3)]))
+            hv_ = rk.findStationVelocityInGround(s, osim.Vec3(0, -RACKET_HALF[0], 0)); head_v = float(np.linalg.norm([hv_.get(i) for i in range(3)]))
         hv = m.getBodySet().get('hand_r').getVelocityInGround(s).get(1)
         out.append(dict(t=x * T, shoulder_rot=tau.get(idx['arm_rot_r']), shoulder_add=tau.get(idx['arm_add_r']), shoulder_flex=tau.get(idx['arm_flex_r']),
                         elbow_flex=tau.get(idx['elbow_flex_r']), elbow_offaxis=float(np.dot(M, vv)), elbow_offaxis_total=float(np.linalg.norm(M - np.dot(M, zc) * zc)),
-                        racket_speed=tip, hand_speed=float(np.linalg.norm([hv.get(i) for i in range(3)])), accel_err=err))
+                        racket_com_speed=com_v, racket_head_speed=head_v, hand_speed=float(np.linalg.norm([hv.get(i) for i in range(3)])), accel_err=err))
         for c in order:
             osim.CoordinateActuator.safeDownCast(m.getForceSet().get('id_' + c)).overrideActuation(s, False)
     return out
@@ -87,14 +93,18 @@ def bisect(fn, target, lo, hi, increasing):
     return (lo * hi) ** 0.5
 
 def summary(r):
-    pk = lambda k: max(abs(d[k]) for d in r)
+    # Signs kept (cl-1.google.dev H3-1): shoulder_rot > 0 is internal rotation; elbow_offaxis > 0 is varus.
     a = at_max_er(r)
-    return dict(ir_at_max_er=abs(a['shoulder_rot']), varus_at_max_er=abs(a['elbow_offaxis']), ir_peak=pk('shoulder_rot'),
-                varus_peak=pk('elbow_offaxis'), elbow_flex_peak=pk('elbow_flex'), racket_speed_at_impact=r[-1]['racket_speed'],
-                hand_speed_at_impact=r[-1]['hand_speed'], max_accel_error=max(d['accel_err'] for d in r))
+    assert a['elbow_offaxis'] > 0 and a['shoulder_rot'] > 0, 'expected varus and internal rotation at maximum external rotation'
+    assert max(d['accel_err'] for d in r) < 1e-8, 'inverse dynamics did not reproduce the accelerations (rad/s^2)'
+    return dict(ir_at_max_er=a['shoulder_rot'], varus_at_max_er=a['elbow_offaxis'],
+                ir_peak=max(d['shoulder_rot'] for d in r), er_peak=min(d['shoulder_rot'] for d in r),
+                varus_peak=max(d['elbow_offaxis'] for d in r), valgus_peak=min(d['elbow_offaxis'] for d in r),
+                racket_com_speed_at_impact=r[-1]['racket_com_speed'], racket_head_speed_at_impact=r[-1]['racket_head_speed'],
+                hand_speed_at_impact=r[-1]['hand_speed'], max_accel_error_rad_s2=max(d['accel_err'] for d in r))
 
 if __name__ == '__main__':
-    import os, platform
+    import platform
     OUTP = sys.argv[2] if len(sys.argv) > 2 else 'results.json'
     t0 = time.time(); cases = []
     for mass, com in ((0.30, 0.25), (0.36, 0.25), (0.42, 0.25), (0.36, 0.20), (0.36, 0.30)):
@@ -102,12 +112,12 @@ if __name__ == '__main__':
         for elbow0 in (80, 100, 120):
             st = dict(START, elbow_flex_r=elbow0)
             # calibrate the duration so the baseline matches Elliott's shoulder torque at maximum external rotation
-            T = bisect(lambda T: abs(at_max_er(serve(m, s, st, END, T, n=3))['shoulder_rot']), ELLIOTT_IR, 0.02, 1.0, increasing=False)
+            T = bisect(lambda T: at_max_er(serve(m, s, st, END, T, n=3))['shoulder_rot'], ELLIOTT_IR, 0.02, 1.0, increasing=False)
             base = serve(m, s, st, END, T)
-            v0 = base[-1]['racket_speed']
-            # the limitation: external rotation reduced from 90 to 60 degrees, same racket speed at impact
+            v0 = base[-1]['racket_head_speed']
+            # the limitation: external rotation reduced from 90 to 60 degrees, same racket head speed at impact
             lim_st = dict(st, arm_rot_r=-60)
-            T2 = bisect(lambda T: serve(m, s, lim_st, END, T, n=2)[-1]['racket_speed'], v0, 0.02, 1.0, increasing=False)
+            T2 = bisect(lambda T: serve(m, s, lim_st, END, T, n=2)[-1]['racket_head_speed'], v0, 0.02, 1.0, increasing=False)
             lim = serve(m, s, lim_st, END, T2)
             cases.append(dict(racket_mass_kg=mass, racket_com_m=com, racket_length_m=0.45, elbow_flex_start_deg=elbow0,
                               baseline=dict(duration_s=T, external_rotation_deg=90, **summary(base)),

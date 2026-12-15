@@ -1,0 +1,390 @@
+{
+ "run": "H1 Tier B v0.1",
+ "date": "2026-12-15",
+ "opensim": "4.6 (PyPI wheel opensim 4.6, build 4.6-2026-06-22-85aaf64)",
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "model": "Rajagopal2016.osim from opensim-org/opensim-models d9b05d4 (MIT Use Agreement, https://simtk.org/projects/full_body)",
+ "command": "python sim/h1-tier-b/run_static.py <path to Rajagopal2016.osim> <output folder>",
+ "total_run_seconds": 46.9,
+ "cases": [
+  {
+   "case": "d46p6_h0p4_b0p4",
+   "ankle_deg": 46.6,
+   "knee_deg": 117.43886636237326,
+   "hip_deg": 94.92814006933435,
+   "pelvis_tilt_deg": -22.774972283495547,
+   "hip_above_ankle": 0.4,
+   "balance_frac": 0.4,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -8.321121569565548e-14,
+    1.6113499423653366e-13
+   ],
+   "seconds": 1.7504806518554688,
+   "walker_knee_r_N": 3758.7629480851297,
+   "hip_r_N": 941.1589026132413,
+   "ankle_r_N": 712.1520922555344,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.91781918,
+   "max_activation_muscle": "vaslat_r"
+  },
+  {
+   "case": "d46p6_h0p4_b0p5",
+   "ankle_deg": 46.6,
+   "knee_deg": 117.4388663623733,
+   "hip_deg": 100.05076186730517,
+   "pelvis_tilt_deg": -27.897594081466316,
+   "hip_above_ankle": 0.4,
+   "balance_frac": 0.5,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -8.37108160567368e-14,
+    -6.694714227428733e-13
+   ],
+   "seconds": 1.529472827911377,
+   "walker_knee_r_N": 3750.9590532639654,
+   "hip_r_N": 1005.8753963595677,
+   "ankle_r_N": 988.2510978712326,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.91094398,
+   "max_activation_muscle": "vaslat_r"
+  },
+  {
+   "case": "d46p6_h0p4_b0p6",
+   "ankle_deg": 46.6,
+   "knee_deg": 117.43886636242934,
+   "hip_deg": 105.33600320470318,
+   "pelvis_tilt_deg": -33.18283541880839,
+   "hip_above_ankle": 0.4,
+   "balance_frac": 0.6,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -4.621858451514527e-13,
+    -7.471437791367608e-11
+   ],
+   "seconds": 1.6493723392486572,
+   "walker_knee_r_N": 3808.7491726312714,
+   "hip_r_N": 1314.4844896733716,
+   "ankle_r_N": 1269.9527418246269,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.91100248,
+   "max_activation_muscle": "vaslat_r"
+  },
+  {
+   "case": "d46p6_h0p45_b0p4",
+   "ankle_deg": 46.6,
+   "knee_deg": 109.85757616473367,
+   "hip_deg": 83.11899343948271,
+   "pelvis_tilt_deg": -18.538246741804354,
+   "hip_above_ankle": 0.45,
+   "balance_frac": 0.4,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -4.129979691569474e-11,
+    -6.574601973952099e-14
+   ],
+   "seconds": 2.218583822250366,
+   "walker_knee_r_N": 4435.265888543775,
+   "hip_r_N": 998.5982146414881,
+   "ankle_r_N": 720.1291474079318,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.99830609,
+   "max_activation_muscle": "vaslat_r"
+  },
+  {
+   "case": "d46p6_h0p45_b0p5",
+   "ankle_deg": 46.6,
+   "knee_deg": 109.8575761647271,
+   "hip_deg": 88.14550627670124,
+   "pelvis_tilt_deg": -23.56475957902945,
+   "hip_above_ankle": 0.45,
+   "balance_frac": 0.5,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -4.1257608440758986e-11,
+    5.7614590182053504e-11
+   ],
+   "seconds": 2.720989465713501,
+   "walker_knee_r_N": 4284.209759010235,
+   "hip_r_N": 883.0848419986597,
+   "ankle_r_N": 1024.2291042900563,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.9780177,
+   "max_activation_muscle": "vaslat_r"
+  },
+  {
+   "case": "d46p6_h0p45_b0p6",
+   "ankle_deg": 46.6,
+   "knee_deg": 109.85757616471852,
+   "hip_deg": 93.28989907484848,
+   "pelvis_tilt_deg": -28.70915237718525,
+   "hip_above_ankle": 0.45,
+   "balance_frac": 0.6,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -4.120254137873758e-11,
+    -5.2917759583992474e-11
+   ],
+   "seconds": 2.9723334312438965,
+   "walker_knee_r_N": 4323.893280202157,
+   "hip_r_N": 983.2457092976415,
+   "ankle_r_N": 1309.3096946411117,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.97253148,
+   "max_activation_muscle": "vaslat_r"
+  },
+  {
+   "case": "d46p6_h0p5_b0p4",
+   "ankle_deg": 46.6,
+   "knee_deg": 101.76517502309734,
+   "hip_deg": 69.08432861116951,
+   "pelvis_tilt_deg": -12.593204810788091,
+   "hip_above_ankle": 0.5,
+   "balance_frac": 0.4,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -5.551115123125783e-17,
+    1.429412144204889e-15
+   ],
+   "seconds": 3.261612892150879,
+   "walker_knee_r_N": 5051.029501951324,
+   "hip_r_N": 1263.5065074922181,
+   "ankle_r_N": 727.707618738538,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.99997195,
+   "max_activation_muscle": "vaslat_r"
+  },
+  {
+   "case": "d46p6_h0p5_b0p5",
+   "ankle_deg": 46.6,
+   "knee_deg": 101.76517502309731,
+   "hip_deg": 74.02753376303951,
+   "pelvis_tilt_deg": -17.536409962658126,
+   "hip_above_ankle": 0.5,
+   "balance_frac": 0.5,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -5.551115123125783e-17,
+    5.342948306008566e-16
+   ],
+   "seconds": 3.1662983894348145,
+   "walker_knee_r_N": 4722.716056717701,
+   "hip_r_N": 1053.9082634323702,
+   "ankle_r_N": 1057.1566257514125,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.99953376,
+   "max_activation_muscle": "vaslat_r"
+  },
+  {
+   "case": "d46p6_h0p5_b0p6",
+   "ankle_deg": 46.6,
+   "knee_deg": 101.76517502309781,
+   "hip_deg": 79.03599197233581,
+   "pelvis_tilt_deg": -22.544868171953926,
+   "hip_above_ankle": 0.5,
+   "balance_frac": 0.6,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -2.942091015256665e-15,
+    -1.8703875254155733e-12
+   ],
+   "seconds": 3.044337749481201,
+   "walker_knee_r_N": 4699.123072307047,
+   "hip_r_N": 949.4876107028578,
+   "ankle_r_N": 1342.0468752175964,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.99297175,
+   "max_activation_muscle": "vaslat_r"
+  },
+  {
+   "case": "d41p1_h0p4_b0p4",
+   "ankle_deg": 41.1,
+   "knee_deg": 115.84382308220785,
+   "hip_deg": 107.32457098500609,
+   "pelvis_tilt_deg": -31.445017426305824,
+   "hip_above_ankle": 0.4,
+   "balance_frac": 0.4,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -8.165690346118026e-14,
+    -4.234541189918062e-11
+   ],
+   "seconds": 3.310976982116699,
+   "walker_knee_r_N": 3708.652096819507,
+   "hip_r_N": 1335.0246604366569,
+   "ankle_r_N": 686.2159719913798,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.92064163,
+   "max_activation_muscle": "vaslat_r"
+  },
+  {
+   "case": "d41p1_h0p4_b0p5",
+   "ankle_deg": 41.1,
+   "knee_deg": 115.84382308219597,
+   "hip_deg": 112.75624050463678,
+   "pelvis_tilt_deg": -36.87668694594835,
+   "hip_above_ankle": 0.4,
+   "balance_frac": 0.5,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    1.6653345369377348e-16,
+    1.5265566588595902e-16
+   ],
+   "seconds": 3.281195878982544,
+   "walker_knee_r_N": 3645.3308881418548,
+   "hip_r_N": 2214.956715381503,
+   "ankle_r_N": 953.5595962421194,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.95067154,
+   "max_activation_muscle": "glmax2_r"
+  },
+  {
+   "case": "d41p1_h0p4_b0p6",
+   "ankle_deg": 41.1,
+   "knee_deg": 115.84382308219637,
+   "hip_deg": 118.47656636346457,
+   "pelvis_tilt_deg": -42.59701280477573,
+   "hip_above_ankle": 0.4,
+   "balance_frac": 0.6,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -2.609024107869118e-15,
+    -4.859871186035924e-13
+   ],
+   "seconds": 3.052129030227661,
+   "walker_knee_r_N": 3716.140082126263,
+   "hip_r_N": 3757.938807415829,
+   "ankle_r_N": 1197.1074835280929,
+   "max_reserve_or_residual": 0.3059881,
+   "max_activation": 0.9999948,
+   "max_activation_muscle": "glmax2_r"
+  },
+  {
+   "case": "d41p1_h0p45_b0p4",
+   "ankle_deg": 41.1,
+   "knee_deg": 108.44183754503104,
+   "hip_deg": 96.35531884770904,
+   "pelvis_tilt_deg": -27.861713274281932,
+   "hip_above_ankle": 0.45,
+   "balance_frac": 0.4,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -3.2985836284638026e-12,
+    -5.203035224887742e-11
+   ],
+   "seconds": 2.285628318786621,
+   "walker_knee_r_N": 4267.462364694334,
+   "hip_r_N": 962.7307346907398,
+   "ankle_r_N": 682.6601112019492,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.99540333,
+   "max_activation_muscle": "vaslat_r"
+  },
+  {
+   "case": "d41p1_h0p45_b0p5",
+   "ankle_deg": 41.1,
+   "knee_deg": 108.44183754453184,
+   "hip_deg": 101.63898994080766,
+   "pelvis_tilt_deg": -33.14538436787897,
+   "hip_above_ankle": 0.45,
+   "balance_frac": 0.5,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -5.551115123125783e-17,
+    1.3530843112619095e-16
+   ],
+   "seconds": 2.611515998840332,
+   "walker_knee_r_N": 4174.942259203276,
+   "hip_r_N": 1266.0951884332057,
+   "ankle_r_N": 967.9796549044621,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.98352197,
+   "max_activation_muscle": "vaslat_r"
+  },
+  {
+   "case": "d41p1_h0p45_b0p6",
+   "ankle_deg": 41.1,
+   "knee_deg": 108.44183754453262,
+   "hip_deg": 107.15186129084671,
+   "pelvis_tilt_deg": -38.658255717917235,
+   "hip_above_ankle": 0.45,
+   "balance_frac": 0.6,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -5.10702591327572e-15,
+    1.4595963326868855e-14
+   ],
+   "seconds": 2.0789828300476074,
+   "walker_knee_r_N": 4205.350585922417,
+   "hip_r_N": 1940.1631077920474,
+   "ankle_r_N": 1252.5018675527556,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.95297006,
+   "max_activation_muscle": "vaslat_r"
+  },
+  {
+   "case": "d41p1_h0p5_b0p4",
+   "ankle_deg": 41.1,
+   "knee_deg": 100.6436735766531,
+   "hip_deg": 83.4017468650505,
+   "pelvis_tilt_deg": -22.697683778401874,
+   "hip_above_ankle": 0.5,
+   "balance_frac": 0.4,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -1.6653345369377348e-16,
+    3.684552662974738e-15
+   ],
+   "seconds": 2.1226751804351807,
+   "walker_knee_r_N": 4636.194479471304,
+   "hip_r_N": 895.5578887300775,
+   "ankle_r_N": 683.0794496519745,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.99987724,
+   "max_activation_muscle": "vaslat_r"
+  },
+  {
+   "case": "d41p1_h0p5_b0p5",
+   "ankle_deg": 41.1,
+   "knee_deg": 100.6436735766531,
+   "hip_deg": 88.52195805200643,
+   "pelvis_tilt_deg": -27.817894965357805,
+   "hip_above_ankle": 0.5,
+   "balance_frac": 0.5,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -1.1102230246251565e-16,
+    9.020562075079397e-17
+   ],
+   "seconds": 2.1986947059631348,
+   "walker_knee_r_N": 4362.344851396774,
+   "hip_r_N": 920.5790204928111,
+   "ankle_r_N": 968.943292646887,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.96453708,
+   "max_activation_muscle": "vaslat_r"
+  },
+  {
+   "case": "d41p1_h0p5_b0p6",
+   "ankle_deg": 41.1,
+   "knee_deg": 100.64367357665311,
+   "hip_deg": 93.80387226471714,
+   "pelvis_tilt_deg": -33.0998091780685,
+   "hip_above_ankle": 0.5,
+   "balance_frac": 0.6,
+   "body_weight_N": 739.0559699999999,
+   "solve_residual": [
+    -2.220446049250313e-16,
+    1.9654416982817224e-15
+   ],
+   "seconds": 2.1857166290283203,
+   "walker_knee_r_N": 4275.224045685425,
+   "hip_r_N": 1150.7881613372842,
+   "ankle_r_N": 1264.4846117771863,
+   "max_reserve_or_residual": 0.25237895,
+   "max_activation": 0.94932431,
+   "max_activation_muscle": "vaslat_r"
+  }
+ ]
+}

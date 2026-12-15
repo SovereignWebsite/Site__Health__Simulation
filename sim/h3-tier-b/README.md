@@ -12,3 +12,5 @@ This runs offline, in Python. Its results are published at /runs/h3-tier-b/ (sit
 - **Calibration:** each baseline's duration is set so that the shoulder internal rotation torque at maximum external rotation equals 64.9 N m (Elliott et al. 2003). The limitation (60 instead of 90 degrees of external rotation) is run at the same racket head speed at impact (half a racket length beyond its centre of mass). Note: all speeds are zero at maximum external rotation, so the moments there scale with 1/T^2 and their ratio is set by the pose.
 
 Run it with `pip install --require-hashes -r requirements.txt`, then `python serve.py <path>/Rajagopal2016.osim [results.json]`. It takes about 35 s.
+
+A replay series for one case: `python series.py <path>/Rajagopal2016.osim <results.json> <series.json> [mass] [com] [elbow start]` re-runs the case, checks its summary against results.json, and writes 61 samples per variant (t in s, elbow_flex_r, pro_sup_r, wrist_flex_r and arm_rot_r in degrees, elbow_varus_Nm with varus positive). The file says it is synthetic and holds net moments, not muscle or ligament loads.

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H1: ankle dorsiflexion, deep-flexion model</title>
+<meta name="description" content="Run H1, Tier B v0.3: OpenSim static squat hold on the RajagopalLaiUhlrich2023 deep-flexion model with reduced ankle dorsiflexion. Not medical advice.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simulation">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://simulation.health.sovereignweb.site/runs/h1-tier-b-lai/">
+<meta property="og:title" content="H1: ankle dorsiflexion, deep-flexion model">
+<meta property="og:description" content="Run H1, Tier B v0.3: OpenSim static squat hold on the RajagopalLaiUhlrich2023 deep-flexion model with reduced ankle dorsiflexion. Not medical advice.">
+<meta property="og:image" content="https://simulation.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simulation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="H1: ankle dorsiflexion, deep-flexion model">
+<meta name="twitter:description" content="Run H1, Tier B v0.3: OpenSim static squat hold on the RajagopalLaiUhlrich2023 deep-flexion model with reduced ankle dorsiflexion. Not medical advice.">
+<meta name="twitter:image" content="https://simulation.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://simulation.health.sovereignweb.site/runs/h1-tier-b-lai/">
+<link rel="stylesheet" href="/assets/css/run.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top">
+  <a class="name" href="/">Simulation</a>
+  <nav class="own" aria-label="This site">
+    <a href="/start/">Start here</a>
+    <a href="/agents/">Use with your AI</a>
+  </nav>
+</header>
+<main id="main">
+<div class="mark">Run H1, Tier B, version 0.3: deep-flexion model (15 Dec 2026)</div>
+<h1>Reduced ankle dorsiflexion in a squat: joint loads in a deep-flexion model</h1>
+<p class="note"><strong>A model, not a diagnosis.</strong> This is a musculoskeletal model of one generic adult with stated assumptions. It is information, not medical advice. It uses no person's data. Loads are estimated by an optimisation of muscle forces; they are not measurements.</p>
+
+<h2>Why a second model</h2>
+<p><a href="/runs/h1-tier-b/">Version 0.2</a> used the original Rajagopal 2016 model. There, the published dorsiflexion values put the ankle past the model's 30° limit, deep squats pushed the hip past 120°, and many runs saturated a muscle. This version reruns the same 36 cases, with the same script, on <strong>RajagopalLaiUhlrich2023</strong>. That model has the Lai et al. 2017 changes for deep hip and knee flexion (knee range up to 140°, ankle range −50° to 50°) and the Uhlrich et al. 2022 passive muscle calibration. The published values are inside its ankle range, so pair B can be clean here.</p>
+
+<h2>Result</h2>
+<p>A setting is <strong>clean</strong> when both poses stay inside every coordinate range of the model and no muscle reaches an activation of 0.99. In this model, 12 of 18 settings are clean: 4 in pair A and 8 in pair B.</p>
+<ul class="plain">
+<li><strong>Knee load: lower with less dorsiflexion in all 12 clean settings</strong>, by 1.5% to 8.8%.</li>
+<li><strong>Hip load: higher with less dorsiflexion in 11 of 12 clean settings</strong>, by up to 84%. The exception is pair B at 0.50 m and balance fraction 0.4, at −11.4%.</li>
+<li><strong>Ankle load:</strong> lower in 11 of 12 clean settings.</li>
+<li><strong>The knee depends on the model.</strong> In the original model (version 0.2), the knee was inconclusive in its 4 clean settings (3 up, 1 down). Here it falls in all 12. The two models differ in deep-flexion muscle paths and in passive muscle forces. A result that changes with the model is a property of the models as much as of the body. Read it as "in this deep-flexion model", not as a general finding.</li>
+<li><strong>Agreement across both models:</strong> with less dorsiflexion, the hip takes more of the load in every clean setting but one.</li>
+<li><strong>Valgus:</strong> still not tested. This is a symmetric, sagittal hold.</li>
+</ul>
+<table tabindex="0"><caption>Pair A: inside the model ankle range: ankle_angle 30° / 25°. Each cell gives more / less dorsiflexion. Loads are resultant joint reaction forces on the right side, in body weights (739 N).</caption><thead><tr><th>Hip height (m) / balance fraction</th><th>Shin from vertical (°)</th><th>Knee flexion (°)</th><th>Hip flexion (°)</th><th>Knee (BW)</th><th>Change</th><th>Hip (BW)</th><th>Change</th><th>Ankle change</th><th>Largest reserve (N m)</th><th>Flags</th></tr></thead><tbody><tr><td>0.55 / 0.4</td><td>29.2 / 24.3</td><td>89.6 / 87.1</td><td>101.6 / 115.7</td><td>5.35 / 6.08</td><td>+13.6%</td><td>2.22 / 5.73</td><td>+158.3%</td><td>−0.6%</td><td>0.59</td><td>muscle saturated (1.000)</td></tr><tr><td>0.55 / 0.5</td><td>29.2 / 24.3</td><td>89.6 / 87.1</td><td>107.6 / 123.0</td><td>5.14 / 5.81</td><td>+12.9%</td><td>3.03 / 6.18</td><td>+104.0%</td><td>−4.0%</td><td>3.81</td><td>outside model range: hip_flexion; muscle saturated (1.000)</td></tr><tr><td>0.55 / 0.6</td><td>29.2 / 24.3</td><td>89.6 / 87.1</td><td>114.2 / 131.6</td><td>5.88 / 3.98</td><td>−32.3%</td><td>5.12 / 5.41</td><td>+5.6%</td><td>−4.3%</td><td>6.42</td><td>outside model range: hip_flexion; muscle saturated (1.000)</td></tr><tr><td>0.60 / 0.4</td><td>29.2 / 24.3</td><td>81.1 / 78.9</td><td>85.0 / 99.0</td><td>4.30 / 4.24</td><td>−1.5%</td><td>1.46 / 2.58</td><td>+76.9%</td><td>+0.2%</td><td>0.11</td><td>clean</td></tr><tr><td>0.60 / 0.5</td><td>29.2 / 24.3</td><td>81.1 / 78.9</td><td>90.5 / 105.3</td><td>4.17 / 4.23</td><td>+1.5%</td><td>1.78 / 3.46</td><td>+94.9%</td><td>−2.0%</td><td>0.18</td><td>muscle saturated (1.000)</td></tr><tr><td>0.60 / 0.6</td><td>29.2 / 24.3</td><td>81.1 / 78.9</td><td>96.3 / 112.2</td><td>4.13 / 6.17</td><td>+49.4%</td><td>2.35 / 6.16</td><td>+162.3%</td><td>−3.3%</td><td>0.70</td><td>muscle saturated (1.000)</td></tr><tr><td>0.65 / 0.4</td><td>29.2 / 24.4</td><td>71.4 / 69.6</td><td>64.8 / 79.4</td><td>3.40 / 3.26</td><td>−4.2%</td><td>0.96 / 1.45</td><td>+50.8%</td><td>−1.5%</td><td>0.03</td><td>clean</td></tr><tr><td>0.65 / 0.5</td><td>29.2 / 24.4</td><td>71.4 / 69.6</td><td>69.9 / 84.9</td><td>3.29 / 3.19</td><td>−2.9%</td><td>1.16 / 1.80</td><td>+55.5%</td><td>−1.8%</td><td>0.05</td><td>clean</td></tr><tr><td>0.65 / 0.6</td><td>29.2 / 24.4</td><td>71.4 / 69.6</td><td>75.2 / 90.8</td><td>3.23 / 3.18</td><td>−1.6%</td><td>1.38 / 2.32</td><td>+67.8%</td><td>−2.7%</td><td>0.08</td><td>clean</td></tr></tbody></table>
+<table tabindex="0"><caption>Pair B: published group means: ankle_angle 46.6° / 41.1°. Each cell gives more / less dorsiflexion. Loads are resultant joint reaction forces on the right side, in body weights (739 N).</caption><thead><tr><th>Hip height (m) / balance fraction</th><th>Shin from vertical (°)</th><th>Knee flexion (°)</th><th>Hip flexion (°)</th><th>Knee (BW)</th><th>Change</th><th>Hip (BW)</th><th>Change</th><th>Ankle change</th><th>Largest reserve (N m)</th><th>Flags</th></tr></thead><tbody><tr><td>0.40 / 0.4</td><td>45.2 / 39.9</td><td>118.4 / 116.7</td><td>98.7 / 111.0</td><td>5.83 / 5.71</td><td>−2.0%</td><td>1.22 / 1.88</td><td>+53.7%</td><td>−3.7%</td><td>0.05</td><td>clean</td></tr><tr><td>0.40 / 0.5</td><td>45.2 / 39.9</td><td>118.4 / 116.7</td><td>103.9 / 116.6</td><td>5.60 / 5.39</td><td>−3.9%</td><td>1.56 / 2.86</td><td>+83.7%</td><td>−6.7%</td><td>0.09</td><td>clean</td></tr><tr><td>0.40 / 0.6</td><td>45.2 / 39.9</td><td>118.4 / 116.7</td><td>109.3 / 122.5</td><td>5.62 / 5.06</td><td>−9.9%</td><td>1.96 / 4.21</td><td>+115.0%</td><td>−6.2%</td><td>0.14</td><td>outside model range: hip_flexion; muscle saturated (1.000)</td></tr><tr><td>0.45 / 0.4</td><td>45.2 / 39.9</td><td>111.0 / 109.4</td><td>87.0 / 100.1</td><td>6.67 / 6.37</td><td>−4.4%</td><td>1.14 / 1.49</td><td>+29.9%</td><td>−3.7%</td><td>0.02</td><td>clean</td></tr><tr><td>0.45 / 0.5</td><td>45.2 / 39.9</td><td>111.0 / 109.4</td><td>92.1 / 105.5</td><td>6.22 / 6.12</td><td>−1.6%</td><td>1.21 / 1.89</td><td>+56.0%</td><td>−7.2%</td><td>0.05</td><td>clean</td></tr><tr><td>0.45 / 0.6</td><td>45.2 / 39.9</td><td>111.0 / 109.4</td><td>97.3 / 111.2</td><td>6.03 / 5.85</td><td>−3.0%</td><td>1.51 / 2.67</td><td>+76.8%</td><td>−7.3%</td><td>0.10</td><td>clean</td></tr><tr><td>0.50 / 0.4</td><td>45.2 / 39.9</td><td>103.0 / 101.7</td><td>73.1 / 87.2</td><td>7.26 / 6.62</td><td>−8.8%</td><td>1.28 / 1.14</td><td>−11.4%</td><td>−4.6%</td><td>0.01</td><td>clean</td></tr><tr><td>0.50 / 0.5</td><td>45.2 / 39.9</td><td>103.0 / 101.7</td><td>78.1 / 92.4</td><td>6.76 / 6.28</td><td>−7.2%</td><td>1.16 / 1.42</td><td>+21.8%</td><td>−7.2%</td><td>0.02</td><td>clean</td></tr><tr><td>0.50 / 0.6</td><td>45.2 / 39.9</td><td>103.0 / 101.7</td><td>83.1 / 97.8</td><td>6.27 / 6.02</td><td>−3.9%</td><td>1.14 / 1.76</td><td>+54.5%</td><td>−9.0%</td><td>0.04</td><td>clean</td></tr></tbody></table>
+<p>Every case, with its inputs, solver residuals, out-of-range coordinates, largest reserve and residual, and the most active muscle, is in <a href="/runs/h1-tier-b-lai/results.json">results.json</a>, written by the run script itself.</p>
+
+<h2>What was assumed</h2>
+<ul class="plain">
+<li><strong>Body:</strong> RajagopalLaiUhlrich2023.osim (75.3 kg) from <a href="https://github.com/opensim-org/opensim-models">opensim-models</a> commit d9b05d4. It combines Rajagopal et al. 2016 (<a href="https://simtk.org/projects/full_body">full_body</a>), Lai et al. 2017 (<a href="https://simtk.org/projects/model-high-flex">model-high-flex</a>) and Uhlrich et al. 2022 (<a href="https://simtk.org/projects/fbmodpassivecal">fbmodpassivecal</a>), each under an MIT Use Agreement. It has no ligaments and not every leg muscle.</li>
+<li><strong>Everything else is as in version 0.2:</strong> the same script, posture rules, pairs, depths, balance fractions, static optimisation with weak reserves, and the same flags. The largest pelvis residual is under 1e-6 N. The largest reserve is 0.11 N m in clean settings, and up to 6.4 N m where muscles saturate. Loads are resultant joint reaction forces, not their compressive components.</li>
+<li><strong>Not modelled:</strong> movement (speed and acceleration), landing, valgus and other frontal-plane motion, co-contraction, ligaments, cartilage, and any person's own anatomy.</li>
+</ul>
+
+<h2>Model, software and run</h2>
+<p>OpenSim 4.6 (the PyPI wheel, Apache 2.0, pinned by hash), with Python 3.13.18 and numpy 2.5.5. The code is <code>sim/h1-tier-b</code> in the <a href="https://github.com/SovereignWebsite/Site__Health__Simulation">repository</a>, run with this model's path. It ran 36 cases in 82 s on a 4-core cloud container, on 15 December 2026.</p>
+
+<h2>What it shows and what it does not</h2>
+<ul class="plain">
+<li><strong>Shows:</strong> in this deep-flexion model and this static hold, less dorsiflexion moves load away from the knee and the ankle and towards the hip. The hip shift agrees with the original model; the knee does not.</li>
+<li><strong>Does not show:</strong> what happens in a real squat, a landing or a walk, valgus, injury risk, or anything about a particular person.</li>
+<li><strong>Next:</strong> a dynamic squat from motion data with an open licence, and a three-dimensional rig for valgus.</li>
+</ul>
+
+<footer>
+<nav class="site-links" aria-label="About this site">
+  <a href="/start/">Start here</a>
+  <a href="/agents/">Use with your AI</a>
+  <a href="/admin/">How this site was made</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Simulation">github.com/SovereignWebsite/Site__Health__Simulation</a>.</footer>
+</main>
+</body>
+</html>

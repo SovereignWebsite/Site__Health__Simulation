@@ -24,9 +24,12 @@
 <link rel="canonical" href="https://simulation.health.sovereignweb.site/runs/h1-tier-a/">
 <link rel="stylesheet" href="/assets/css/run.css">
 <script type="module" src="/runs/h1-tier-a/page.mjs"></script>
+<link rel="stylesheet" href="/family/health-family.css">
+<script type="module" src="/family/health-family.mjs"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<nav class="health-sites" aria-label="Health family" data-health-family></nav>
 <details class="family-credit">
   <summary>Sovereign Website</summary>
   <ul>
@@ -88,7 +91,7 @@
 
 <h2>What was assumed</h2>
 <ul class="plain">
-<li><strong>Body:</strong> segment lengths from the provisional joint centres of the <a href="https://github.com/SovereignWebsite/Site__Health__Skeleton">Site__Health__Skeleton</a> atlas (commit bd19550): shank 0.377 m, thigh 0.436 m, forefoot 0.167 m in front of the ankle. That keeper calls these centres "hard-coded approximations". This is one adult reference anatomy, not a person.</li>
+<li><strong>Body:</strong> segment lengths from the provisional joint centres of the <a href="https://skeleton.health.sovereignweb.site/">Skeleton</a> site's atlas (<a href="https://github.com/SovereignWebsite/Site__Health__Skeleton">Site__Health__Skeleton</a>, commit bd19550), where the same skeleton can be seen in 3D: shank 0.377 m, thigh 0.436 m, forefoot 0.167 m in front of the ankle. That keeper calls these centres "hard-coded approximations". This is one adult reference anatomy, not a person.</li>
 <li><strong>Dorsiflexion</strong> is taken to equal the shank's tilt from vertical with the foot flat. The two reference values are the group means from the weight-bearing lunge test, 46.6° in uninjured controls and 41.1° in people with an ACL injury (<a href="https://doi.org/10.1007/s00167-014-3123-1">Wahlstedt and Rasmussen-Barr 2015</a>). They are used only as two points on a scale, not as normal or abnormal.</li>
 <li><strong>Balance:</strong> the upper body's centre of mass stays over a fixed point of the foot. The mass of the legs is ignored. Both the centre-of-mass distance and the balance point are assumptions without a cited source, so the sensitivity table varies them.</li>
 <li><strong>Solver rule:</strong> the squat uses as much dorsiflexion as the limit allows, but no more than the depth allows, and no more than keeps the trunk upright over the balance point. At the same depth, more shank tilt never needs more trunk lean, so a larger limit is never less feasible than a smaller one; the test suite checks both. A backward-leaning trunk does not count as a solution.</li>

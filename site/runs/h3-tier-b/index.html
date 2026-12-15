@@ -54,7 +54,7 @@
   </nav>
 </header>
 <main id="main">
-<div class="mark">Run H3, Tier B, version 0.1: synthetic stroke (15 Dec 2026, revised after code review)</div>
+<div class="mark">Run H3, Tier B, version 0.1: synthetic stroke (15 Dec 2026, revised after code review; forearm wording corrected)</div>
 <h1>An overhead stroke: shoulder and elbow moments, and less external rotation</h1>
 <p class="note"><strong>A model, not a diagnosis.</strong> This uses a generic adult model and a <strong>synthetic stroke that we designed</strong>, not a recorded one. It is information, not medical advice, and uses no person's data. It gives <strong>net joint moments</strong> (inverse dynamics). It gives <strong>no muscle forces</strong>: the model's arms are driven by ideal torques, not muscles.</p>
 
@@ -86,8 +86,9 @@
 <h2>The synthetic stroke</h2>
 <ul class="plain">
 <li><strong>Moving joints:</strong> only the right arm moves, from the end of cocking (maximum external rotation) to impact. The torso, pelvis and legs are held still, so the energy from the legs and trunk that real serves use is absent.</li>
-<li><strong>Start:</strong> arm abducted 100°, external rotation 90° (the model's limit), elbow flexed 80°, 100° or 120°, forearm neutral, wrist extended 30°.</li>
-<li><strong>Impact:</strong> arm abducted 100° and flexed 20°, internal rotation 10°, elbow flexed 20°, forearm pronated 60°, wrist flexed 10°.</li>
+<li><strong>Start:</strong> arm abducted 100°, external rotation 90° (the model's limit), elbow flexed 80°, 100° or 120°, forearm fully supinated (palm forward; <code>pro_sup_r</code> 0), wrist extended 30°.</li>
+<li><strong>Impact:</strong> arm abducted 100° and flexed 20°, internal rotation 10°, elbow flexed 20°, forearm turned 60° towards pronation (<code>pro_sup_r</code> 60, still 30° short of neutral), wrist flexed 10°.</li>
+<li><strong>Forearm convention:</strong> in this model, <code>pro_sup_r</code> 0 is full supination and its range of 0° to 90° ends at neutral, so the forearm can never pronate. We read this from the model's geometry: at 0 the radius lies beside the ulna on the thumb side, and at 90 the hand has turned a quarter turn. An earlier wording of this page called the start "neutral" and the impact "pronated 60°"; that was wrong. A real serve pronates the forearm, which this model cannot do.</li>
 <li><strong>Timing:</strong> every joint follows q = q0 + Δ(3x² − x³)/2 with x = t/T: zero speed at the start and the highest speed at impact. These values are our design choices, not measurements.</li>
 <li><strong>Racket:</strong> a rigid rod 0.45 m long, fixed to the hand, with a mass of 0.30, 0.36 or 0.42 kg and its centre of mass 0.20, 0.25 or 0.30 m from the wrist centre. These values bracket a range; we did not source a typical padel racket.</li>
 <li><strong>The limitation:</strong> external rotation at the start is 60° instead of 90°. The duration is shortened until the racket head's speed at impact equals the baseline's.</li>

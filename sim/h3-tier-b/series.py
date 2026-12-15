@@ -2,6 +2,8 @@
 # Re-runs the published cases from results.json and checks the summary matches before writing anything.
 # Usage: python series.py <path to Rajagopal2016.osim> <results.json> <output series.json> [mass] [com] [elbow start deg]
 import os, sys, json, math
+if len(sys.argv) not in (4, 7):  # cl-1.google.dev nit: a clear usage message, not an IndexError
+    sys.exit('usage: python series.py <Rajagopal2016.osim> <results.json> <series.json> [mass com elbow_start_deg]')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 MODEL, RESULTS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 MASS, COM, ELBOW0 = (float(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6])) if len(sys.argv) > 6 else (0.36, 0.25, 100.0)

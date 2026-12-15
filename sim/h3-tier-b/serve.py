@@ -80,6 +80,7 @@ def serve(m, s, start, end, T, n=201):
 
 ELLIOTT_IR = 64.9      # N m, shoulder internal rotation torque at maximum external rotation, male players (Elliott et al. 2003)
 ELLIOTT_VARUS = 67.6   # N m, elbow varus torque at the same instant (same source)
+# pro_sup_r: 0 is full supination in this model and its range ends at neutral (90), so 0 -> 60 never pronates.
 START = dict(arm_flex_r=0, arm_add_r=-100, arm_rot_r=-90, elbow_flex_r=100, pro_sup_r=0, wrist_flex_r=-30, wrist_dev_r=0)
 END = dict(arm_flex_r=20, arm_add_r=-100, arm_rot_r=10, elbow_flex_r=20, pro_sup_r=60, wrist_flex_r=10, wrist_dev_r=0)
 

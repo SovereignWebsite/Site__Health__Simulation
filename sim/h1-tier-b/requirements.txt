@@ -1,2 +1,8 @@
-opensim==4.6
-numpy==2.5.5
+# Pinned by hash for the run's platform (CPython 3.13, Linux x86_64); install with
+#   pip install --require-hashes -r requirements.txt
+# opensim on PyPI is the OpenSim project's own wheel (metadata: Author "OpenSim Team", Home-page opensim.stanford.edu,
+# Apache 2.0; opensim-core CHANGELOG: "Support building PYPI distribution python wheels on all platforms" (#4189)).
+opensim==4.6 \
+    --hash=sha256:e351c1fc3f39e97f73d2d058bee9b8bf26bc00d6b7a90deeefd838519356f851
+numpy==2.5.5 \
+    --hash=sha256:824025655df929268bfe6b47ed91a00d14209a6f760847cf150be446829e1ce4

@@ -26,4 +26,4 @@ This runs offline, in Python, not in the browser. Its results are published at /
    - `max_reserve` and `max_residual`, reported separately.
    - The loads are resultant joint reaction forces (`*_resultant_N`), not compressive components.
 
-Run it with `pip install -r requirements.txt`, then `python run_static.py <path>/Rajagopal2016.osim <output folder> [results.json]`. Do not use `python -I`: the script imports `pose.py` from its own folder.
+Run it with `pip install --require-hashes -r requirements.txt` (hashes are for CPython 3.13 on Linux x86_64; on another platform, pin the matching wheels), then `python run_static.py <path>/Rajagopal2016.osim <output folder> [results.json]`. Do not use `python -I`: the script imports `pose.py` from its own folder.

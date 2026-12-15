@@ -8,6 +8,10 @@ from pose import load, solve, measures, vec
 
 MODEL = os.path.abspath(sys.argv[1]); OUT = os.path.abspath(sys.argv[2]); os.makedirs(OUT, exist_ok=True)
 RESULTS = os.path.abspath(sys.argv[3]) if len(sys.argv) > 3 else os.path.join(OUT, 'results.json')
+MODELS = {  # the models this script has been run on, with their sources and licences
+    'Rajagopal2016.osim': 'Rajagopal2016.osim from opensim-org/opensim-models d9b05d4 (MIT Use Agreement, https://simtk.org/projects/full_body)',
+    'RajagopalLaiUhlrich2023.osim': 'RajagopalLaiUhlrich2023.osim from opensim-org/opensim-models d9b05d4: Rajagopal 2016 with Lai et al. 2017 (deep flexion) and Uhlrich et al. 2022 (passive calibration) changes; each MIT Use Agreement (https://simtk.org/projects/full_body, https://simtk.org/projects/model-high-flex, https://simtk.org/projects/fbmodpassivecal)',
+}
 SATURATED = 0.99      # a muscle at or above this activation counts as saturated (cl-1.google.dev T1B-2)
 CONVERGED = 1e-8      # posture solve: largest residual (m) allowed (T1B-7)
 
@@ -98,10 +102,11 @@ def run(case, ankle_deg, hip_above=0.45, balance_frac=0.5):
 
 if __name__ == '__main__':
     t0 = time.time()
-    # Pair A stays inside the model's ankle range (-40 to 30 degrees); at these shallower depths the hip mostly stays
-    # under 120 degrees too. Pair B uses the published group means, which are beyond the ankle range (T1B-1).
+    # Pair A stays inside the Rajagopal 2016 ankle range (-40 to 30 degrees); at these shallower depths the hip mostly
+    # stays under 120 degrees too. Pair B uses the published group means: beyond that ankle range (T1B-1), but inside
+    # the RajagopalLaiUhlrich2023 range (-50 to 50 degrees).
     pairs = [(30.0, 25.0, (0.55, 0.60, 0.65), 'A: inside the model ankle range'),
-             (46.6, 41.1, (0.40, 0.45, 0.50), 'B: published group means, beyond the model ankle range')]
+             (46.6, 41.1, (0.40, 0.45, 0.50), 'B: published group means' + ('' if 'Lai' in os.path.basename(MODEL) else ', beyond the model ankle range'))]
     out = []
     for hi, lo, depths, _ in pairs:
         for d in (hi, lo):
@@ -109,8 +114,8 @@ if __name__ == '__main__':
                 for bf in (0.4, 0.5, 0.6):
                     c = f'd{d}_h{ha}_b{bf}'.replace('.', 'p')
                     out.append(run(c, d, ha, bf))
-    meta = dict(run='H1 Tier B v0.2', opensim=osim.GetVersionAndDate(), python=platform.python_version(), numpy=np.__version__,
-                model='Rajagopal2016.osim from opensim-org/opensim-models d9b05d4 (MIT Use Agreement, https://simtk.org/projects/full_body)',
+    meta = dict(run='H1 Tier B v0.3' if 'Lai' in os.path.basename(MODEL) else 'H1 Tier B v0.2', opensim=osim.GetVersionAndDate(), python=platform.python_version(), numpy=np.__version__,
+                model=MODELS.get(os.path.basename(MODEL), os.path.basename(MODEL)),
                 saturated_threshold=SATURATED, converged_threshold=CONVERGED,
                 pairs=[dict(more=hi, less=lo, hip_above_ankle=list(dp), note=n) for hi, lo, dp, n in pairs], total_run_seconds=time.time() - t0, cases=out)
     json.dump(meta, open(RESULTS, 'w'), indent=1)

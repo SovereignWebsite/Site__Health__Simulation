@@ -14,3 +14,5 @@ This runs offline, in Python. Its results are published at /runs/h3-tier-b/ (sit
 Run it with `pip install --require-hashes -r requirements.txt`, then `python serve.py <path>/Rajagopal2016.osim [results.json]`. It takes about 35 s.
 
 A replay series for one case: `python series.py <path>/Rajagopal2016.osim <results.json> <series.json> [mass] [com] [elbow start]` re-runs the case, checks its summary against results.json, and writes 61 samples per variant (t in s, elbow_flex_r, pro_sup_r, wrist_flex_r and arm_rot_r in degrees, elbow_varus_Nm with varus positive). The file says it is synthetic and holds net moments, not muscle or ligament loads.
+
+`python series.py --shoulder ...` writes the shoulder series instead: `arm_flex_r`, `arm_add_r` and `arm_rot_r` in degrees, and `shoulder_flex_Nm`, `shoulder_add_Nm` and `shoulder_rot_Nm`, the net moments. Each is positive in the direction its coordinate increases: flexion, adduction and internal rotation.

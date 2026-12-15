@@ -18,7 +18,7 @@ export function h3Table(R) {
     'Net moments in N m from inverse dynamics: internal rotation and varus positive; valgus and external rotation negative.</caption>' +
     '<thead><tr><th>Racket mass (kg) / centre of mass from the wrist centre (m)</th><th>Elbow flexion at start (°)</th>' +
     '<th>Duration, baseline / reduced (ms)</th><th>Racket head speed at impact (m/s)</th><th>Shoulder IR at max ER</th>' +
-    '<th>Elbow varus at max ER</th><th>Varus / IR</th><th>Elbow valgus peak (at impact)</th><th>Shoulder ER peak (at impact)</th>' +
+    '<th>Elbow varus at max ER</th><th>Varus / IR</th><th>Elbow valgus peak (at impact)</th><th>Shoulder ER peak (late in the stroke, before impact)</th>' +
     '<th>Shoulder IR at max ER, change</th><th>Elbow varus at max ER, change</th><th>Elbow valgus peak, change</th></tr></thead>' +
     `<tbody>${rows}</tbody></table>`;
 }

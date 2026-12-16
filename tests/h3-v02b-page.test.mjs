@@ -18,7 +18,7 @@ test('case counts: 2 baselines, 72 sweep cases, 20 variants', () => {
 });
 test('every value is pinned (regenerating with backhand_ball.py gives identical cases, checked in review)', () => {
   const h = createHash('sha256').update(JSON.stringify([R.baseline, R.sweep, R.variants, R.fit])).digest('hex');
-  assert.equal(h, 'a5f76ce6441abe03a0c7994aa1e77612f65fd416bcf32891aa3e580d0258b989');
+  assert.equal(h, '7153b31aff09672b1d08aae31173e084e30ed6dbfaab69cfe74aea25f58a1e0b');
 });
 test('accelerations are reproduced and the ball impulse integrates to within 1%', () => {
   for (const c of [...R.baseline, ...R.sweep, ...R.variants]) {
@@ -47,7 +47,7 @@ test('the headline numbers match results.json', () => {
   assert.ok(page.includes(`the share is ${pc[0]} to ${pc[1]}`));
 });
 test('the series files carry units, signs and the elbow keeper columns', () => {
-  for (const b of R.baseline) for (const name of [b.series, b.series_no_ball]) {
+  for (const b of R.baseline) for (const [name, sm] of [[b.series, b], [b.series_no_ball, b.no_ball]]) {
     const s = JSON.parse(readFileSync(dir + name, 'utf8'));
     assert.equal(s.t_impact, b.duration_s);
     for (const c of ['t', 'ball_contact', 'elbow_flex_r', 'pro_sup_r', 'wrist_flex_r', 'wrist_dev_r', 'arm_rot_r', 'wrist_flex_moment_Nm', 'elbow_flex_moment_Nm', 'elbow_varus_Nm']) assert.ok(s.columns.includes(c), c);
@@ -55,10 +55,35 @@ test('the series files carry units, signs and the elbow keeper columns', () => {
     assert.ok(page.includes(`/runs/h3-v0.2b/${name}`));
     const ti = s.columns.indexOf('t'), wi = s.columns.indexOf('wrist_flex_moment_Nm');
     const atImpact = s.rows.find((r) => Math.abs(r[ti] - b.duration_s) < 1e-9);
-    assert.ok(Math.abs(atImpact[wi] - b.wrist_moment_at_impact) < 1e-5);  // the series agrees with results.json at impact
+    assert.ok(Math.abs(atImpact[wi] - sm.wrist_moment_at_impact) < 1e-5);  // each series agrees with its own summary at impact
   }
 });
 test('the page warns against using the moment sizes as loads', () => {
   assert.match(page, /Do not use the moment sizes on this page, or in its series files, as loads/);
   assert.match(page, /not a diagnosis/);
+});
+
+// cl-1.google.dev gen 8, V2B-3: every series file is pinned, so an edited value fails even where no other test reads it.
+test('every series file is pinned by sha256', () => {
+  const pins = {
+    'series-baseline-T100ms.json': 'eade3ee63f48b7938e7337074d1d46c2585a84d4d905d65c5b23eadbf5261882',
+    'series-baseline-T150ms.json': 'ef97c0d021fdccda7d5f1feeb4acd48cf22c47ed2bf17e94934ce9f13682f772',
+    'series-noball-T100ms.json': 'd577795142a5a490a9564f40d3643f00131575812b4114616185a1264093c510',
+    'series-noball-T150ms.json': '99f07a775767d8b578c2eee747c96a935a51200c19e4897a23d642a0edb885bb',
+  };
+  for (const [name, h] of Object.entries(pins)) assert.equal(createHash('sha256').update(readFileSync(dir + name)).digest('hex'), h, name);
+});
+// V2B-1: the force acts at every sample inside the contact window, including impact itself.
+test('the ball force is on at impact and at every sample inside the window', () => {
+  for (const b of R.baseline) {
+    const s = JSON.parse(readFileSync(dir + b.series, 'utf8'));
+    const ti = s.columns.indexOf('t'), fi = s.columns.indexOf('ball_force_N'), ci = s.columns.indexOf('ball_contact');
+    const tau = R.baseline_parameters.tau_s;
+    for (const r of s.rows) {
+      const inside = r[ti] > b.duration_s - tau / 2 + 1e-9 && r[ti] < b.duration_s + tau / 2 - 1e-9;
+      if (inside) { assert.ok(r[fi] > 0, `force at t = ${r[ti]}`); assert.equal(r[ci], true); }
+    }
+    const atT = s.rows.find((r) => Math.abs(r[ti] - b.duration_s) < 1e-9);
+    assert.ok(Math.abs(atT[fi] - b.peak_force_N) < 1e-3 * b.peak_force_N);
+  }
 });

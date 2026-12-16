@@ -88,7 +88,9 @@ class Arm:
     def run(self, start, end, T, ball):
         """ball: dict(m_ball_kg, tau_s, v_in_m_s, k_out), or None for no ball. Returns (samples, info)."""
         ts, ct = times(T, ball['tau_s'] if ball else BASE['tau_s'])
-        contact = set(ct)
+        contact = set(ct)  # the evenly spaced contact samples the rule counts
+        tau_w = ball['tau_s'] if ball else BASE['tau_s']
+        window = lambda t: T - tau_w / 2 - 1e-12 <= t <= T + tau_w / 2 + 1e-12  # every sample inside the contact window (gen 8, V2B-1)
         forces = [np.zeros(3)] * len(ts); info = {}
         if not ball and self.ball is not None:
             self.set_ball(ts, forces)  # a run with no ball after one with a ball: zero the force
@@ -98,16 +100,18 @@ class Arm:
             tau = ball['tau_s']; J = ball['m_ball_kg'] * (ball['k_out'] * v_imp + ball['v_in_m_s']); F0 = math.pi * J / (2 * tau)
             forces = []
             for t in ts:
-                if t in contact:
+                if window(t):
                     self.pose(start, end, T, t); v = self.head_velocity()
                     forces.append(-v / np.linalg.norm(v) * F0 * math.sin(math.pi * (t - T + tau / 2) / tau))
                 else:
                     forces.append(np.zeros(3))
-            mags = [float(np.linalg.norm(forces[ts.index(t)])) for t in ct]
-            imp = float(np.trapezoid(mags, ct))
+            self.set_ball(ts, forces)
+            # integrate the force function the model applies, not the knots (gen 8, V2B-2)
+            fine = np.linspace(T - tau / 2, T + tau / 2, 4001)
+            mags = [float(np.linalg.norm([self.ball.getForceAtTime(float(t)).get(i) for i in range(3)])) for t in fine]
+            imp = float(np.trapezoid(mags, fine))
             assert abs(imp - J) / J < 0.01, ('impulse', imp, J)
             info = dict(head_speed_at_impact=v_imp, v_out_m_s=ball['k_out'] * v_imp, impulse_Ns=J, impulse_integrated_Ns=imp, peak_force_N=F0)
-            self.set_ball(ts, forces)
         m, s = self.m, self.s
         solver = osim.InverseDynamicsSolver(m)
         elbow = m.getJointSet().get('elbow_r')
@@ -131,7 +135,7 @@ class Arm:
             fa = np.array([wp.get(i) - ep.get(i) for i in range(3)]); fa /= np.linalg.norm(fa)
             vv = np.cross(zc, fa); vv /= np.linalg.norm(vv)
             fb = self.ball.getForceAtTime(t) if self.ball is not None else None
-            out.append(dict(t=t, ball_contact=t in contact,
+            out.append(dict(t=t, ball_contact=window(t), contact_sample=t in contact,
                             **{c: math.degrees(cs.get(c).getValue(s)) for c in ('elbow_flex_r', 'pro_sup_r', 'wrist_flex_r', 'wrist_dev_r', 'arm_rot_r')},
                             wrist_flex_moment_Nm=tau.get(self.idx['wrist_flex_r']), elbow_flex_moment_Nm=tau.get(self.idx['elbow_flex_r']),
                             elbow_varus_Nm=float(np.dot(M, vv)),
@@ -150,12 +154,13 @@ def check_sign(arm):
     assert up > 0 > down, ('wrist sign convention', up, down)
 
 def summarise(r, T):
-    c = [d for d in r if d['ball_contact']]
+    c = [d for d in r if d['contact_sample']]  # the rule counts these evenly spaced samples
+    w = [d for d in r if d['ball_contact']]     # peaks use every sample inside the contact window
     near = [d for d in r if 0.9 * T - 1e-12 <= d['t'] <= T + FOLLOW + 1e-12]
     neg = sum(1 for d in c if d['wrist_flex_moment_Nm'] < 0)
     return dict(contact_samples=len(c), contact_negative_samples=neg, contact_negative_fraction=neg / len(c),
                 wrist_moment_at_impact=next(d for d in r if abs(d['t'] - T) < 1e-12)['wrist_flex_moment_Nm'],
-                wrist_extension_peak_contact=min(d['wrist_flex_moment_Nm'] for d in c), wrist_flexion_peak_contact=max(d['wrist_flex_moment_Nm'] for d in c),
+                wrist_extension_peak_contact=min(d['wrist_flex_moment_Nm'] for d in w), wrist_flexion_peak_contact=max(d['wrist_flex_moment_Nm'] for d in w),
                 wrist_extension_peak_near=min(d['wrist_flex_moment_Nm'] for d in near), wrist_flexion_peak_near=max(d['wrist_flex_moment_Nm'] for d in near),
                 elbow_varus_peak_near=max(d['elbow_varus_Nm'] for d in near), elbow_valgus_peak_near=min(d['elbow_varus_Nm'] for d in near),
                 max_accel_error_rad_s2=max(d['accel_err'] for d in r))

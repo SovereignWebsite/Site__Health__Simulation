@@ -1,6 +1,7 @@
-"""Rebuild static local navigation. tools/local-menu.json is the site's menu from
-Site__Health overlay/files/family/family.json. Keep the pinned bar independent.
-Run before regenerating product and ingredient pages from the privacy shell.
+"""Rebuild the site menu under the family bar on every page that has the bar.
+tools/local-menu.json is this site's menu, a snapshot from Site__Health (PR #4).
+It never touches site/family/. Run with: python3 tools/build_local.py
+(tests/local-nav.test.mjs checks that every page matches the menu).
 """
 from pathlib import Path
 from html import escape

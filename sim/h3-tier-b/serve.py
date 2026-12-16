@@ -72,7 +72,7 @@ def serve(m, s, start, end, T, n=201):
             hv_ = rk.findStationVelocityInGround(s, osim.Vec3(0, -RACKET_HALF[0], 0)); head_v = float(np.linalg.norm([hv_.get(i) for i in range(3)]))
         hv = m.getBodySet().get('hand_r').getVelocityInGround(s).get(1)
         out.append(dict(t=x * T, shoulder_rot=tau.get(idx['arm_rot_r']), shoulder_add=tau.get(idx['arm_add_r']), shoulder_flex=tau.get(idx['arm_flex_r']),
-                        elbow_flex=tau.get(idx['elbow_flex_r']), elbow_offaxis=float(np.dot(M, vv)), elbow_offaxis_total=float(np.linalg.norm(M - np.dot(M, zc) * zc)),
+                        elbow_flex=tau.get(idx['elbow_flex_r']), wrist_flex=tau.get(idx['wrist_flex_r']), wrist_dev=tau.get(idx['wrist_dev_r']), pro_sup=tau.get(idx['pro_sup_r']), elbow_offaxis=float(np.dot(M, vv)), elbow_offaxis_total=float(np.linalg.norm(M - np.dot(M, zc) * zc)),
                         racket_com_speed=com_v, racket_head_speed=head_v, hand_speed=float(np.linalg.norm([hv.get(i) for i in range(3)])), accel_err=err))
         for c in order:
             osim.CoordinateActuator.safeDownCast(m.getForceSet().get('id_' + c)).overrideActuation(s, False)

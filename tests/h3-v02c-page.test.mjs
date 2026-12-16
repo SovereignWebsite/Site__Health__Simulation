@@ -59,3 +59,19 @@ test('the page states the caveat and warns against using the sizes', () => {
   assert.match(page, /Do not use the sizes as loads or angles of real play/);
   assert.match(page, /not a diagnosis/);
 });
+test('every other number in the text matches results.json (V2C-R1)', () => {
+  const none = Math.max(...n.none.map((c) => Math.abs(dw(c))));
+  const rev = (T) => dw(n.reversed.find((c) => c.duration_s === T));
+  const flexSpeed = (b) => f(b.end_of_contact.d_wrist_flex_r_speed, 0).replace('+', '');
+  assert.ok(page.includes(`ends contact at ${u(n.sweepSpeedEnd[0])} to ${u(n.sweepSpeedEnd[1])} m/s`));
+  assert.ok(page.includes(`ranges over ${f(n.variantWrist[0], 2)} to ${f(n.variantWrist[1], 2)}°`));
+  assert.ok(page.includes(`on its path (${none.toFixed(4)}° at most)`));
+  assert.ok(page.includes(`(${f(rev(0.1), 2)}° at 100 ms, ${f(rev(0.15), 2)}° at 150 ms)`));
+  assert.ok(page.includes(`flexing ${flexSpeed(n.b100)}°/s and ${flexSpeed(n.b150)}°/s faster`));
+  assert.ok(page.includes(`(from ${u(n.b150.head_speed_at_impact_prescribed)} to ${u(n.b150.head_speed_end_of_contact)} m/s at 150 ms)`));
+  assert.ok(page.includes(`to ${f(n.b100.end_of_follow.d_wrist_flex_r, 1)}° (extension) at 100 ms and ${f(n.b150.end_of_follow.d_wrist_flex_r, 1)}° at 150 ms`));
+  for (const b of R.baseline) assert.equal(f(b.half_step_d_wrist_flex_end_of_contact, 2), f(dw(b), 2), 'the half-step rerun gives the page value');
+});
+test('the page says why the series leave out the v0.2b moment and force columns (V2C-R2)', () => {
+  assert.match(page, /they carry no wrist or elbow flexion moment and no ball force: here those are inputs, not results/);
+});

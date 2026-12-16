@@ -1,15 +1,16 @@
 // The site menu under the family bar (cg-1 PR #5, brief 2a F4): every page with the bar carries exactly the links in
-// tools/local-menu.json, in order, with aria-current on the page it names, and loads local-nav.css; the stylesheet
+// site/family/family.json (this site's entry), in order, with aria-current on the page it names, and loads local-nav.css; the stylesheet
 // leaves the family bar alone. tools/build_local.py writes these headers; this test fails when a page drifts.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
-const menu = JSON.parse(readFileSync('tools/local-menu.json', 'utf8'));
+// This site's own entry in the family file (Site__Health 924e835), the one source of the menu.
+const menu = JSON.parse(readFileSync('site/family/family.json', 'utf8')).sites.find((x) => x.id === 'simulation').menu;
 const pages = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? pages(`${dir}/${e.name}`) : e.name === 'index.html' ? [`${dir}/${e.name}`] : []);
 const withBar = pages('site').filter((f) => readFileSync(f, 'utf8').includes('data-health-family'));
 
-test('every page with the family bar has the site menu from tools/local-menu.json', () => {
+test('every page with the family bar has the site menu from family.json', () => {
   assert.ok(withBar.length >= 12, 'the pages are found');
   for (const file of withBar) {
     const html = readFileSync(file, 'utf8');

@@ -1,12 +1,12 @@
-// The health family bar and list (cl-1.health.conductor; files from Site__Health 7c73a03, 16 Dec 2026).
+// The health family bar and list (cl-1.health.conductor; files from Site__Health 924e835, 16 Dec 2026).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
-const PINNED = { // byte-for-byte copies of Site__Health overlay/files/family at 7c73a03 (bar focus); fonts unchanged since 3b60e77
-  'family.json': '06db6865c4921ebbaef68ad96ce7dcb910bab4f65eb6214cc6b877afd8fdb8a4',
+const PINNED = { // byte-for-byte copies of Site__Health site/family at 924e835 (menus; bar focus from 7c73a03); fonts unchanged since 3b60e77
+  'family.json': '85464596b2071920eb3ea8962386caaa471eb24322b1c1dd8c5cb764e01871a7',
   'health-family.mjs': '282ad6929e2d03b08c6cc59c3ca73f3754983c30538f86d41ccc05c3f06b8fea',
   'health-family.css': '74939987f5257e38b41e9545583fa2ba53df7ce7ca0682db7cf6fbea22ba29c6',
   'fonts/DMSans_400Regular.woff': '526a747ed43de2b823a6678ca214cb691be0a75b9ed8fc40cd92e8809b881427',

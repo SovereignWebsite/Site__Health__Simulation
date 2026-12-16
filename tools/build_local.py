@@ -1,6 +1,7 @@
 """Rebuild the site menu under the family bar on every page that has the bar.
-tools/local-menu.json is this site's menu, a snapshot from Site__Health (PR #4).
-It never touches site/family/. Run with: python3 tools/build_local.py
+The menu is this site's own entry ("id": "simulation", its "menu") in site/family/family.json,
+the family file copied byte for byte from Site__Health; this script only reads it and never
+writes site/family/. Run with: python3 tools/build_local.py
 (tests/local-nav.test.mjs checks that every page matches the menu).
 """
 from pathlib import Path
@@ -9,7 +10,7 @@ import json, re
 
 root = Path(__file__).resolve().parents[1]
 site = root / 'site'
-menu = json.loads((root / 'tools/local-menu.json').read_text())
+menu = next(x['menu'] for x in json.loads((site / 'family/family.json').read_text())['sites'] if x['id'] == 'simulation')
 for page in sorted(site.rglob('*.html')):
     source = page.read_text()
     path = '/' + page.relative_to(site).as_posix().removesuffix('index.html')

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H3 v0.2c: the racket gives way</title>
+<meta name="description" content="Run H3 v0.2c: in a synthetic backhand on the Rajagopal 2016 arm, the ball forces the wrist into flexion when the racket can give way. Fit by a rule with failing controls, but the sizes are overstated. Not medical advice.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simulation">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://simulation.health.sovereignweb.site/runs/h3-v0.2c/">
+<meta property="og:title" content="H3 v0.2c: the racket gives way">
+<meta property="og:description" content="Run H3 v0.2c: in a synthetic backhand on the Rajagopal 2016 arm, the ball forces the wrist into flexion when the racket can give way. Fit by a rule with failing controls, but the sizes are overstated. Not medical advice.">
+<meta property="og:image" content="https://simulation.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simulation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="H3 v0.2c: the racket gives way">
+<meta name="twitter:description" content="Run H3 v0.2c: in a synthetic backhand on the Rajagopal 2016 arm, the ball forces the wrist into flexion when the racket can give way. Fit by a rule with failing controls, but the sizes are overstated. Not medical advice.">
+<meta name="twitter:image" content="https://simulation.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://simulation.health.sovereignweb.site/runs/h3-v0.2c/">
+<link rel="stylesheet" href="/assets/css/run.css">
+<link rel="stylesheet" href="/family/health-family.css">
+<script type="module" src="/family/health-family.mjs"></script>
+<link rel="stylesheet" href="/assets/surface.css">
+<script type="module" src="/assets/mode.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="health-sites" aria-label="Health family" data-health-family></nav>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top">
+  <a class="name" href="/">Simulation</a>
+  <nav class="own" aria-label="This site">
+    <a href="/start/">Start here</a>
+    <a href="/agents/">Use with your AI</a>
+  </nav>
+</header>
+<main id="main">
+<nav class="run-nav" aria-label="Compare studies"><a href="/runs/">All studies</a><a href="/runs/h1-tier-a/">Squat</a><a href="/runs/h2-tier-a/">Forward bend</a><a href="/runs/h3-tier-b/">Overhead stroke</a></nav><div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div>
+<div class="mark">Run H3, version 0.2c: synthetic backhand, the racket gives way at ball contact (16 Dec 2026)</div>
+<h1>Tennis and padel elbow: the ball forces the wrist into flexion. Fit, with a large caveat</h1>
+<p class="note"><strong>A model, not a diagnosis.</strong> This uses a generic adult model and a <strong>synthetic stroke that we designed</strong>, not a recorded one. It is information, not medical advice, and uses no person's data. It gives joint movements and <strong>net joint moments</strong>, <strong>not muscle forces</strong>: the model's arm is driven by ideal torques.</p>
+
+<h2>The question</h2>
+<p>Lateral elbow pain in racket sports ("tennis elbow") is tied to the wrist extensor muscles, especially ECRB, and to their stretch while active (see <a href="/runs/h3-v0.2/">stage 1</a> for the sources). <a href="/runs/h3-v0.2b/">Version 0.2b</a> was inconclusive: it held the racket on its path through contact, so the joints had to cancel the whole ball impulse. Here the racket can give way. Muscles cannot change their force within about 5 ms, so through contact every arm joint keeps the moment it had in the same stroke without a ball, and the ball moves the arm. We ask: does the ball force the wrist into flexion, stretching the extensors?</p>
+<p><strong>The rule, as recorded before the first run</strong> (<a href="https://github.com/SovereignWebsite/Site__Agent__Health/blob/c9d4ca6/site/factory/dinis-cruz/cl-1/health.simulation/h3-v0.2-plan.md">Site__Agent__Health c9d4ca6</a>): fit if, in the baseline at both 100 and 150 ms, "the wrist is forced into flexion by at least 1.0° relative to the no-ball path at the end of contact". Two controls must fail it, or the method is reported broken: the same run with no ball must stay on the path (within 0.01°), and a reversed ball, pushing the racket forwards, must not force flexion. The 1.0° threshold is ours, set well above the no-ball tolerance; it is not from a source.</p>
+
+<h2>Result: fit, but the size is overstated</h2>
+<ul class="plain">
+<li><strong>The controls fail the rule, as they must:</strong> with no ball the wrist stays on its path (0.0000° at most). With the ball reversed, the wrist is forced into extension instead (−4.86° at 100 ms, −3.90° at 150 ms). So the rule now tells the cases apart.</li>
+<li><strong>The baseline meets it:</strong> by the end of contact the ball has forced the wrist +4.77° into flexion at 100 ms and +3.86° at 150 ms, flexing 1650°/s and 1381°/s faster than the no-ball stroke. Across all 72 ball-sweep cases the forced flexion is +2.55 to +6.90°.</li>
+<li><strong>The caveat: the racket slows far too much.</strong> During contact the racket head falls from 26.0 to 7.6 m/s at 100 ms (from 17.3 to 3.2 m/s at 150 ms), and across the sweep it ends contact at 0.7 to 10.6 m/s. Yet the ball force was set beforehand assuming the ball leaves at the racket's original speed, and is not coupled to the racket's response. A racket that slows this much would return the ball much more slowly, with a smaller impulse. The ball also strikes the tip of our rigid rod, where the racket gives way most easily. So the sizes here are upper bounds for this model, not estimates of real play.</li>
+<li><strong>The direction is the robust part:</strong> every case with the ball forces flexion, and the reversed ball forces extension. Forced flexion stretches the wrist extensors. If they are active then, that is the eccentric loading the sources link to tennis elbow; but this model has net moments, not muscle forces, and the held no-ball wrist moment itself turns from extension to flexion at impact, so it cannot say whether they are active.</li>
+<li><strong>So, for tennis or padel elbow: fit by the rule</strong>, as a direction and a mechanism. Do not use the sizes as loads or angles of real play.</li>
+</ul>
+<table tabindex="0"><caption>Forced change from the no-ball path (Δ, simulated minus prescribed), at the end of contact unless stated. Positive Δ wrist is flexion, positive Δ deviation is ulnar. Head speed is at impact on the prescribed path, then at the end of contact. Elbow off-axis moments in N m, through contact and the 30 ms after impact.</caption><thead><tr><th>Duration (ms)</th><th>Run</th><th>Δ wrist (°)</th><th>Δ wrist speed (°/s)</th><th>Δ deviation (°)</th><th>Δ forearm (°)</th><th>Δ elbow (°)</th><th>Δ wrist at 30 ms (°)</th><th>Head speed (m/s)</th><th>Varus peak</th><th>Valgus peak</th></tr></thead><tbody><tr><td>100</td><td>ball (baseline)</td><td>+4.77</td><td>+1650</td><td>+3.75</td><td>−1.86</td><td>+0.24</td><td>−13.9</td><td>26.0 → 7.6</td><td>97.3</td><td>−29.3</td></tr><tr><td>100</td><td>control: no ball</td><td>0.00</td><td>0</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.0</td><td>26.0 → 25.1</td><td>53.6</td><td>−29.3</td></tr><tr><td>100</td><td>control: reversed ball</td><td>−4.86</td><td>−1736</td><td>−3.57</td><td>+1.59</td><td>−0.36</td><td>+26.7</td><td>26.0 → 42.1</td><td>69.7</td><td>−67.2</td></tr><tr><td>150</td><td>ball (baseline)</td><td>+3.86</td><td>+1381</td><td>+2.86</td><td>−1.38</td><td>+0.19</td><td>−5.9</td><td>17.3 → 3.2</td><td>58.9</td><td>−11.9</td></tr><tr><td>150</td><td>control: no ball</td><td>0.00</td><td>0</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.0</td><td>17.3 → 16.9</td><td>24.3</td><td>−11.9</td></tr><tr><td>150</td><td>control: reversed ball</td><td>−3.90</td><td>−1421</td><td>−2.76</td><td>+1.22</td><td>−0.26</td><td>−35.3</td><td>17.3 → 30.5</td><td>33.8</td><td>−45.0</td></tr></tbody></table>
+<p>The 30 ms column keeps the no-ball moments for 30 ms after impact, assuming no muscle response in that time. By then the wrist has swung the other way, to −13.9° (extension) at 100 ms and −5.9° at 150 ms relative to the no-ball path: with the racket slowed, the moments of the no-ball stroke drive the arm off its path. That column says little about real play. The baseline was rerun at half the step, and its forced flexion agrees to within 1% (+4.77° at 100 ms).</p>
+<table tabindex="0"><caption>Variants with the baseline ball: forced wrist flexion at the end of contact.</caption><thead><tr><th>Racket mass (kg)</th><th>Grip to centre of mass (m)</th><th>Duration (ms)</th><th>Wrist at impact</th><th>Δ wrist (°)</th><th>Δ wrist speed (°/s)</th><th>Head speed (m/s)</th><th>Varus peak (N m)</th></tr></thead><tbody><tr><td>0.30</td><td>0.25</td><td>100</td><td>extended</td><td>+5.55</td><td>+1920</td><td>26.0 → 4.6</td><td>94.8</td></tr><tr><td>0.30</td><td>0.25</td><td>100</td><td>flexing</td><td>+3.89</td><td>+1303</td><td>25.7 → 6.4</td><td>68.5</td></tr><tr><td>0.30</td><td>0.25</td><td>150</td><td>extended</td><td>+4.49</td><td>+1608</td><td>17.3 → 1.1</td><td>59.0</td></tr><tr><td>0.30</td><td>0.25</td><td>150</td><td>flexing</td><td>+3.15</td><td>+1090</td><td>17.1 → 2.9</td><td>44.0</td></tr><tr><td>0.36</td><td>0.25</td><td>100</td><td>extended</td><td>+4.77</td><td>+1650</td><td>26.0 → 7.6</td><td>97.3</td></tr><tr><td>0.36</td><td>0.25</td><td>100</td><td>flexing</td><td>+3.35</td><td>+1125</td><td>25.7 → 8.7</td><td>69.1</td></tr><tr><td>0.36</td><td>0.25</td><td>150</td><td>extended</td><td>+3.86</td><td>+1381</td><td>17.3 → 3.2</td><td>58.9</td></tr><tr><td>0.36</td><td>0.25</td><td>150</td><td>flexing</td><td>+2.70</td><td>+939</td><td>17.1 → 4.0</td><td>43.3</td></tr><tr><td>0.42</td><td>0.25</td><td>100</td><td>extended</td><td>+4.19</td><td>+1449</td><td>26.0 → 9.9</td><td>100.7</td></tr><tr><td>0.42</td><td>0.25</td><td>100</td><td>flexing</td><td>+2.95</td><td>+992</td><td>25.7 → 10.6</td><td>70.3</td></tr><tr><td>0.42</td><td>0.25</td><td>150</td><td>extended</td><td>+3.39</td><td>+1213</td><td>17.3 → 5.0</td><td>59.5</td></tr><tr><td>0.42</td><td>0.25</td><td>150</td><td>flexing</td><td>+2.37</td><td>+826</td><td>17.1 → 5.4</td><td>43.1</td></tr><tr><td>0.36</td><td>0.20</td><td>100</td><td>extended</td><td>+5.41</td><td>+1871</td><td>24.7 → 5.7</td><td>89.4</td></tr><tr><td>0.36</td><td>0.20</td><td>100</td><td>flexing</td><td>+3.88</td><td>+1303</td><td>24.4 → 7.2</td><td>65.4</td></tr><tr><td>0.36</td><td>0.20</td><td>150</td><td>extended</td><td>+4.40</td><td>+1574</td><td>16.4 → 1.8</td><td>55.7</td></tr><tr><td>0.36</td><td>0.20</td><td>150</td><td>flexing</td><td>+3.15</td><td>+1094</td><td>16.2 → 3.2</td><td>41.7</td></tr><tr><td>0.36</td><td>0.30</td><td>100</td><td>extended</td><td>+4.21</td><td>+1461</td><td>27.4 → 9.6</td><td>104.6</td></tr><tr><td>0.36</td><td>0.30</td><td>100</td><td>flexing</td><td>+2.91</td><td>+982</td><td>26.9 → 10.4</td><td>71.8</td></tr><tr><td>0.36</td><td>0.30</td><td>150</td><td>extended</td><td>+3.39</td><td>+1216</td><td>18.3 → 4.7</td><td>61.5</td></tr><tr><td>0.36</td><td>0.30</td><td>150</td><td>flexing</td><td>+2.34</td><td>+813</td><td>18.0 → 5.2</td><td>43.9</td></tr></tbody></table>
+<p>The variants ran because the rule said fit. With the baseline ball, the forced flexion ranges over +2.34 to +5.55°. They share the caveat above, so they compare designs within this model, not real rackets.</p>
+<p>Every case is in <a href="/runs/h3-v0.2c/results.json">results.json</a>, written by the run script. Time series of the two baselines, sampled every 0.25 ms through contact and every 0.5 ms after: <a href="/runs/h3-v0.2c/series-contact-T100ms.json">100 ms</a> and <a href="/runs/h3-v0.2c/series-contact-T150ms.json">150 ms</a>. Each has the joint angles, the forced change (Δ) from the no-ball path and its speed, the elbow off-axis moment and the head speed, with units and signs in the file.</p>
+
+<h2>Next</h2>
+<p>Couple the ball to the racket (the outgoing speed from the racket's own speed at each instant), move the contact point from the tip to the centre of the strings, and add a compliant grip. Each would shrink the sizes; the question is whether the direction survives.</p>
+
+<h2>The synthetic stroke, the ball and the method</h2>
+<ul class="plain">
+<li><strong>Stroke and ball:</strong> as in <a href="/runs/h3-v0.2b/">version 0.2b</a>: the stage 1 backhand poses, timing q = q0 + Δx² (still accelerating at impact) over 100 or 150 ms, a 0.45 m rigid racket, and a half-sine ball force centred on impact at the tip, against the head's prescribed velocity. Ball mass 56.0 to 59.4 g (ITF), contact time 5.3 ms (4 and 6 in the sweep), incoming speed 14.5 m/s (20 in the sweep), outgoing speed 1.0 times the head speed (0.8 and 1.2 in the sweep); sources on the 0.2b page.</li>
+<li><strong>Method:</strong> up to the start of contact the arm follows its designed path. From then on the seven arm joints are integrated forwards (fourth-order Runge-Kutta, step τ/200 or less in contact and 0.05 ms after), each driven by its no-ball inverse dynamics moment at that instant, plus the ball. The trunk and legs are held still. With no ball this reproduces the designed path, which is the first control.</li>
+<li><strong>Signs:</strong> <code>wrist_flex_r</code> positive is flexion (checked by posing the model and by the run script's sign check), so a positive Δ wrist is forced flexion. A positive elbow off-axis moment is varus.</li>
+</ul>
+
+<h2>Model and software</h2>
+<p>The Rajagopal et al. 2016 model, from <a href="https://github.com/opensim-org/opensim-models">opensim-models</a> commit d9b05d4, under the MIT Use Agreement (<a href="https://simtk.org/projects/full_body">simtk.org/projects/full_body</a>). The arm accelerations come from the model's mass matrix and inverse dynamics; the elbow reaction pass reproduces them to under 1e-6 rad/s². OpenSim 4.6 (PyPI, Apache 2.0, pinned by hash), Python 3.13.18, numpy 2.5.5. The code is <code>sim/h3-v0.2/backhand_contact.py</code> in the <a href="https://github.com/SovereignWebsite/Site__Health__Simulation">repository</a>. It ran 2 baselines (each also at half the step), 4 controls, 72 sweep cases and 20 variants in 22 minutes on 16 December 2026; a second run gave identical results.</p>
+
+<footer>
+<nav class="site-links" aria-label="About this site">
+  <a href="/start/">Start here</a>
+  <a href="/agents/">Use with your AI</a>
+  <a href="/admin/">How this site was made</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Simulation">github.com/SovereignWebsite/Site__Health__Simulation</a>.</footer>
+</main>
+</body>
+</html>

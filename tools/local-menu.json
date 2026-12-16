@@ -1,0 +1,32 @@
+{
+  "links": [
+    [
+      "All runs",
+      "/runs/"
+    ],
+    [
+      "Squat",
+      "/runs/h1-tier-a/"
+    ],
+    [
+      "Forward bend",
+      "/runs/h2-tier-a/"
+    ],
+    [
+      "Stroke",
+      "/runs/h3-tier-b/"
+    ],
+    [
+      "Start here",
+      "/start/"
+    ],
+    [
+      "Use with your AI",
+      "/agents/"
+    ]
+  ],
+  "clinic": [
+    "For clinics",
+    "https://platform.health.sovereignweb.site/work-with-us/#clinicians"
+  ]
+}

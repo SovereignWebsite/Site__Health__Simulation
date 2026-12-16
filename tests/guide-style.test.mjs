@@ -40,12 +40,15 @@ test('every menu item on the home page (a list item made only of links) holds ex
 test('the site focus ring stays off the family bar (programme.dev FR-1): every :focus-visible rule is scoped to the site', () => {
   // Allowed: a ring inside the site's own header, main, credit menu, study or switcher. Not allowed: one that reaches
   // the whole page (nothing before it, or only body, html or :root), which also lands on the teal bar's links.
+  // A name inside :has() or :not() only tests the page, it does not scope the ring (programme.dev SM-N2:
+  // `body:has(main) :focus-visible` reaches the bar), so those are removed before the check.
   const site = /(header\.guide-head|\bmain\b|\.family-credit|\.study|\.switcher)/;
+  const unscoped = (s) => s.replace(/:(has|not)\((?:[^()]|\([^()]*\))*\)/g, '');
   let found = 0;
   for (const file of sheets('site/assets')) for (const [sels] of rules(readFileSync(file, 'utf8')))
     for (const sel of sels.filter((x) => x.includes(':focus-visible'))) {
       found++;
-      const scope = sel.slice(0, sel.indexOf(':focus-visible'));
+      const scope = unscoped(sel.slice(0, sel.indexOf(':focus-visible')));
       assert.match(scope, site, `${file}: ${sel}: scope the ring to the site, not the whole page`);
     }
   assert.ok(found >= 2, 'the focus rules are found');

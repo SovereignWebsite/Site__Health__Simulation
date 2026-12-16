@@ -1,11 +1,12 @@
 // Every page carries the family Content-Security-Policy and has no inline style or script
 // (cl-1.google.dev SIM-1, review of de47c66, 15 Dec 2026; the same test as Site__Health__Skeleton bca9940).
+// font-src 'self' added for the family fonts (Site__Health 3b60e77, overlay/family/README.md).
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
 const pages = []
 const walk = (d) => { for (const x of readdirSync(d, { withFileTypes: true })) { const p = join(d, x.name); if (x.isDirectory()) walk(p); else if (x.name.endsWith('.html')) pages.push(p) } }
 walk('site')

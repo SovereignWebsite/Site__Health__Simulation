@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H3 v0.2b: backhand with a ball</title>
+<meta name="description" content="Run H3 v0.2b: a synthetic backhand with a ball-impact force on the Rajagopal 2016 arm. The pre-registered rule says fit, but the rule does not discriminate and the moments are artefacts of prescribed motion: inconclusive. Not medical advice.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simulation">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://simulation.health.sovereignweb.site/runs/h3-v0.2b/">
+<meta property="og:title" content="H3 v0.2b: backhand with a ball">
+<meta property="og:description" content="Run H3 v0.2b: a synthetic backhand with a ball-impact force on the Rajagopal 2016 arm. The pre-registered rule says fit, but the rule does not discriminate and the moments are artefacts of prescribed motion: inconclusive. Not medical advice.">
+<meta property="og:image" content="https://simulation.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simulation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="H3 v0.2b: backhand with a ball">
+<meta name="twitter:description" content="Run H3 v0.2b: a synthetic backhand with a ball-impact force on the Rajagopal 2016 arm. The pre-registered rule says fit, but the rule does not discriminate and the moments are artefacts of prescribed motion: inconclusive. Not medical advice.">
+<meta name="twitter:image" content="https://simulation.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://simulation.health.sovereignweb.site/runs/h3-v0.2b/">
+<link rel="stylesheet" href="/assets/css/run.css">
+<link rel="stylesheet" href="/family/health-family.css">
+<script type="module" src="/family/health-family.mjs"></script>
+<link rel="stylesheet" href="/assets/surface.css">
+<script type="module" src="/assets/mode.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="health-sites" aria-label="Health family" data-health-family></nav>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top">
+  <a class="name" href="/">Simulation</a>
+  <nav class="own" aria-label="This site">
+    <a href="/start/">Start here</a>
+    <a href="/agents/">Use with your AI</a>
+  </nav>
+</header>
+<main id="main">
+<nav class="run-nav" aria-label="Compare studies"><a href="/runs/">All studies</a><a href="/runs/h1-tier-a/">Squat</a><a href="/runs/h2-tier-a/">Forward bend</a><a href="/runs/h3-tier-b/">Overhead stroke</a></nav><div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div>
+<div class="mark">Run H3, version 0.2b: synthetic backhand with a ball-impact force (16 Dec 2026, revised after code review: the ball force now acts at every sample inside the contact window, not only at the contact samples)</div>
+<h1>Tennis and padel elbow: a backhand with a ball. Inconclusive</h1>
+<p class="note"><strong>A model, not a diagnosis.</strong> This uses a generic adult model and a <strong>synthetic stroke that we designed</strong>, not a recorded one. It is information, not medical advice, and uses no person's data. It gives <strong>net joint moments</strong> from inverse dynamics, <strong>not muscle forces</strong>: the model's arm is driven by ideal torques.</p>
+
+<h2>The question</h2>
+<p>Lateral elbow pain in racket sports ("tennis elbow") is tied to the wrist extensor muscles, especially ECRB (see <a href="/runs/h3-v0.2/">stage 1</a> for the sources). Stage 1 had no ball and was not fit. This version adds a ball-impact force at the racket head and a short follow-through, and asks again whether the backhand needs a net wrist extension moment around ball contact.</p>
+<p><strong>The rule, as recorded before the first run</strong> (<a href="https://github.com/SovereignWebsite/Site__Agent__Health/blob/c0a809c/site/factory/dinis-cruz/cl-1/health.simulation/h3-v0.2-plan.md">Site__Agent__Health c0a809c</a>): the stroke is fit if, in the baseline at both T = 0.10 s and T = 0.15 s, "the net wrist moment ... is negative at no fewer than half of the contact samples". Otherwise not fit, and the variants are not run.</p>
+
+<h2>Result: fit by the rule, but inconclusive</h2>
+<ul class="plain">
+<li><strong>By the rule, fit:</strong> the wrist moment is an extension moment at 21 of 22 contact samples at 100 ms and 21 of 22 at 150 ms. Across all 72 ball-sweep cases the share is 94% to 96%.</li>
+<li><strong>Why the verdict is not evidence, part 1: the rule does not discriminate.</strong> With no ball at all, the moment is an extension moment at exactly half of the same contact samples, which already meets the rule. The swing accelerates up to impact and then holds its speed, so the inertial part of the moment flips sign at impact, in the middle of the contact window. We did not check this before fixing the rule.</li>
+<li><strong>Why, part 2: the motion is prescribed.</strong> Inverse dynamics keeps the racket on its designed path through contact, so the joints must cancel the whole ball impulse and the racket does not slow down. The wrist moment then reaches −286.9 N m at 100 ms and −219.8 N m at 150 ms, and the elbow off-axis moment reaches −519.7 N m (valgus). These are far beyond what a human wrist or elbow produces; they are artefacts of the method, not estimates. Our own rough estimate: a rigid 0.36 kg racket pivoting at the hand has an effective mass of only about 0.13 kg at its tip, so a real racket gives way and slows during contact instead.</li>
+<li><strong>Sign, which does hold:</strong> a ball force against the head's motion in this backhand pushes the hand towards flexion, so resisting it needs an extension moment. That matches the stage 1 sources' picture, but this run cannot say how large the load is or how it is shared between the racket's slowing, the grip and the muscles.</li>
+<li><strong>So, for tennis or padel elbow: inconclusive.</strong> Do not use the moment sizes on this page, or in its series files, as loads. The variants ran because the rule said fit; they are shown for completeness, not as findings.</li>
+</ul>
+<table tabindex="0"><caption>Baseline backhand (racket 0.36 kg, wrist extended), with the ball and with no ball. Moments in N m: a negative wrist moment is extension, a negative elbow off-axis moment is valgus. The no-ball rows are counted over the same contact window.</caption><thead><tr><th>Duration (ms)</th><th>Head speed at impact (m/s)</th><th>Impulse (N s)</th><th>Peak ball force (N)</th><th>Contact samples with an extension moment</th><th>Same, no ball</th><th>Wrist extension peak in contact</th><th>Same, no ball</th><th>Elbow valgus peak near impact</th><th>Same, no ball</th></tr></thead><tbody><tr><td>100</td><td>26.0</td><td>2.34</td><td>693</td><td>21 of 22</td><td>11 of 22</td><td>−286.9</td><td>−16.1</td><td>−519.7</td><td>−46.1</td></tr><tr><td>150</td><td>17.3</td><td>1.84</td><td>545</td><td>21 of 22</td><td>11 of 22</td><td>−219.8</td><td>−6.7</td><td>−400.4</td><td>−20.6</td></tr></tbody></table>
+<p>The ball sweep (both durations; ball mass 56.0 and 59.4 g; contact time 4, 5.3 and 6 ms; incoming speed 14.5 and 20 m/s; outgoing speed 0.8, 1.0 and 1.2 times the head speed) gives peak ball forces of 416 to 1195 N and wrist extension peaks of −169.5 to −483.4 N m. For comparison only, a video-based model of the one-handed backhand gave 181 to 330 N peak impact force, with longer contact times (<a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/2391/2245">Wu et al., ISBS</a>).</p>
+<table tabindex="0"><caption>Variants with the baseline ball (not findings: see the limits above). Moments in N m.</caption><thead><tr><th>Racket mass (kg)</th><th>Grip to centre of mass (m)</th><th>Duration (ms)</th><th>Wrist at impact</th><th>Head speed at impact (m/s)</th><th>Contact samples with an extension moment</th><th>Wrist extension peak in contact</th><th>Wrist flexion peak near impact</th><th>Elbow valgus peak near impact</th></tr></thead><tbody><tr><td>0.30</td><td>0.25</td><td>100</td><td>extended</td><td>26.0</td><td>21 of 22</td><td>−284.9</td><td>2.3</td><td>−519.6</td></tr><tr><td>0.30</td><td>0.25</td><td>100</td><td>flexing</td><td>25.7</td><td>20 of 22</td><td>−202.4</td><td>19.1</td><td>−507.9</td></tr><tr><td>0.30</td><td>0.25</td><td>150</td><td>extended</td><td>17.3</td><td>21 of 22</td><td>−219.0</td><td>1.4</td><td>−400.3</td></tr><tr><td>0.30</td><td>0.25</td><td>150</td><td>flexing</td><td>17.1</td><td>20 of 22</td><td>−160.9</td><td>9.0</td><td>−386.5</td></tr><tr><td>0.36</td><td>0.25</td><td>100</td><td>extended</td><td>26.0</td><td>21 of 22</td><td>−286.9</td><td>2.8</td><td>−519.7</td></tr><tr><td>0.36</td><td>0.25</td><td>100</td><td>flexing</td><td>25.7</td><td>20 of 22</td><td>−201.5</td><td>22.0</td><td>−510.6</td></tr><tr><td>0.36</td><td>0.25</td><td>150</td><td>extended</td><td>17.3</td><td>21 of 22</td><td>−219.8</td><td>1.8</td><td>−400.4</td></tr><tr><td>0.36</td><td>0.25</td><td>150</td><td>flexing</td><td>17.1</td><td>20 of 22</td><td>−160.5</td><td>10.3</td><td>−387.6</td></tr><tr><td>0.42</td><td>0.25</td><td>100</td><td>extended</td><td>26.0</td><td>21 of 22</td><td>−288.8</td><td>3.4</td><td>−519.8</td></tr><tr><td>0.42</td><td>0.25</td><td>100</td><td>flexing</td><td>25.7</td><td>20 of 22</td><td>−200.7</td><td>24.8</td><td>−513.3</td></tr><tr><td>0.42</td><td>0.25</td><td>150</td><td>extended</td><td>17.3</td><td>21 of 22</td><td>−220.6</td><td>2.1</td><td>−400.4</td></tr><tr><td>0.42</td><td>0.25</td><td>150</td><td>flexing</td><td>17.1</td><td>20 of 22</td><td>−160.0</td><td>11.7</td><td>−388.8</td></tr><tr><td>0.36</td><td>0.20</td><td>100</td><td>extended</td><td>24.7</td><td>21 of 22</td><td>−245.6</td><td>1.5</td><td>−472.1</td></tr><tr><td>0.36</td><td>0.20</td><td>100</td><td>flexing</td><td>24.4</td><td>20 of 22</td><td>−175.1</td><td>18.1</td><td>−462.6</td></tr><tr><td>0.36</td><td>0.20</td><td>150</td><td>extended</td><td>16.4</td><td>21 of 22</td><td>−189.2</td><td>1.1</td><td>−364.0</td></tr><tr><td>0.36</td><td>0.20</td><td>150</td><td>flexing</td><td>16.2</td><td>20 of 22</td><td>−140.1</td><td>8.5</td><td>−352.2</td></tr><tr><td>0.36</td><td>0.30</td><td>100</td><td>extended</td><td>27.4</td><td>21 of 22</td><td>−330.4</td><td>4.7</td><td>−569.1</td></tr><tr><td>0.36</td><td>0.30</td><td>100</td><td>flexing</td><td>26.9</td><td>20 of 22</td><td>−229.3</td><td>26.1</td><td>−560.9</td></tr><tr><td>0.36</td><td>0.30</td><td>150</td><td>extended</td><td>18.3</td><td>21 of 22</td><td>−252.0</td><td>2.6</td><td>−438.0</td></tr><tr><td>0.36</td><td>0.30</td><td>150</td><td>flexing</td><td>18.0</td><td>20 of 22</td><td>−181.7</td><td>12.3</td><td>−424.5</td></tr></tbody></table>
+<p>Every case is in <a href="/runs/h3-v0.2b/results.json">results.json</a>, written by the run script. Time series of the two baselines, with and without the ball, sampled every 0.25 ms through contact: <a href="/runs/h3-v0.2b/series-baseline-T100ms.json">100 ms</a>, <a href="/runs/h3-v0.2b/series-baseline-T150ms.json">150 ms</a>, <a href="/runs/h3-v0.2b/series-noball-T100ms.json">100 ms, no ball</a>, <a href="/runs/h3-v0.2b/series-noball-T150ms.json">150 ms, no ball</a>. Units and signs are in each file.</p>
+
+<h2>Next: let the racket give way</h2>
+<p>A proposed version 0.2c (not yet agreed) would keep the joint moments at their no-ball values through contact, since muscles cannot change force within about 5 ms, and let the ball slow the racket and push the wrist by forward dynamics. It would report the wrist flexion forced on the extensors during contact (their stretch) and the elbow load, with its rule fixed and checked against a no-ball run before the first run.</p>
+
+<h2>The synthetic stroke and the ball</h2>
+<ul class="plain">
+<li><strong>Poses:</strong> the stage 1 backhand. Only the right arm moves. Start: arm flexed 60° and adducted 40°, internal rotation 30°, elbow flexed 30°, forearm at <code>pro_sup_r</code> 70 (0 is full supination in this model), wrist neutral. Impact: arm flexed 70° and abducted 30°, external rotation 30°, elbow flexed 10°, wrist extended 20° ("extended") or flexed 10° ("flexing").</li>
+<li><strong>Timing:</strong> every joint follows q = q0 + Δx² with x = t/T, so it is still accelerating at impact, then keeps its impact speed for 30 ms. T is 100 or 150 ms, giving a racket head speed at impact of about 26 or 17 m/s.</li>
+<li><strong>Racket:</strong> a rigid rod 0.45 m long, welded to the hand, with its centre of mass 0.20, 0.25 or 0.30 m from the wrist centre and a mass of 0.30, 0.36 or 0.42 kg (a bracket we did not source).</li>
+<li><strong>Ball force:</strong> a half-sine pulse over the contact time τ, centred on impact, at the tip of the rod, against the head's velocity at each sample. Its impulse is J = m_ball (v_out + v_in), checked to within 1% by integration.</li>
+<li><strong>Sourced:</strong> ball mass 56.0 to 59.4 g (<a href="https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf">ITF Rules of Tennis 2026</a>, Appendix I; baseline 57.7 g, the middle). Contact time 5.27 ms in the backhand (<a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/967/881">Hennig and Schnabel 1998</a>; baseline 5.3 ms), with "about 5 milliseconds" from Brody 1995 (Physics Today 48(3), page 26) and "about 5–6 milliseconds" from <a href="https://doi.org/10.1136/bjsm.2005.023283">Miller 2006</a>. Incoming ball speeds of 14.5 m/s (<a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/2391/2245">Wu et al.</a>, baseline) and 20 m/s (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761808">Landlinger et al. 2010</a>), both ball machine settings.</li>
+<li><strong>Assumed:</strong> the outgoing ball speed, 0.8, 1.0 or 1.2 times the head speed (baseline 1.0); the contact point at the tip of the rod; the contact window centred on impact. Padel is not modelled: we have not yet read the padel federation's ball rules.</li>
+<li><strong>Signs:</strong> <code>wrist_flex_r</code> positive is flexion, checked by posing the model; the run script also checks that accelerating the wrist alone into flexion needs a positive moment. A negative wrist moment is an extension moment, and a negative elbow off-axis moment is valgus.</li>
+</ul>
+
+<h2>Model and software</h2>
+<p>The Rajagopal et al. 2016 model, from <a href="https://github.com/opensim-org/opensim-models">opensim-models</a> commit d9b05d4, under the MIT Use Agreement (<a href="https://simtk.org/projects/full_body">simtk.org/projects/full_body</a>). The ball is an OpenSim PrescribedForce on the racket, included in the inverse dynamics and in the elbow reaction, and the accelerations are reproduced to under 1e-8 rad/s². OpenSim 4.6 (PyPI, Apache 2.0, pinned by hash), Python 3.13.18, numpy 2.5.5. The code is <code>sim/h3-v0.2/backhand_ball.py</code> in the <a href="https://github.com/SovereignWebsite/Site__Health__Simulation">repository</a>. It ran 2 baselines, 72 sweep cases and 20 variants in 54 s on 16 December 2026; a second run gave identical cases.</p>
+
+<footer>
+<nav class="site-links" aria-label="About this site">
+  <a href="/start/">Start here</a>
+  <a href="/agents/">Use with your AI</a>
+  <a href="/admin/">How this site was made</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Simulation">github.com/SovereignWebsite/Site__Health__Simulation</a>.</footer>
+</main>
+</body>
+</html>

@@ -28,6 +28,8 @@
 <link rel="stylesheet" href="/assets/surface.css">
 <script type="module" src="/assets/mode.mjs"></script>
 <script type="module" src="/runs/h1-tier-a/page.mjs"></script>
+<link rel="stylesheet" href="/assets/guide.css">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,6 +37,7 @@
 <details class="family-credit">
   <summary>Sovereign Website</summary>
   <ul>
+    <li><a href="/runs/">All runs</a></li>
     <li><a href="/start/">Start here</a></li>
     <li><a href="/agents/">Use with your AI</a></li>
     <li class="family-gap"><a href="/admin/">How this site was made</a></li>
@@ -49,12 +52,15 @@
     <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
   </ul>
 </details>
-<header class="top">
+<header class="top guide-head">
   <a class="name" href="/">Simulation</a>
   <nav class="own" aria-label="This site">
+    <a href="/runs/">All runs</a>
     <a href="/start/">Start here</a>
     <a href="/agents/">Use with your AI</a>
   </nav>
+<a class="clinic" href="https://platform.health.sovereignweb.site/work-with-us/#clinicians">For clinics ↗</a>
+<div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div>
 </header>
 <main id="main">
 <div class="study"><div class="words">
@@ -72,13 +78,18 @@
 </details>
 <div class="rail"><a class="go" href="/runs/h1-tier-a/">Read the study</a><a href="/runs/">All runs</a></div>
 <p class="fine">Inputs and bounds from <a href="/runs/h1-tier-a/">H1, Tier A</a>. Illustrative geometry, no prediction of injury.</p>
-<div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div></div><div><div class="figs">
+</div><div><div class="figs">
 <figure><svg id="fig-ref" viewBox="-0.6 -1.0 1.0 1.1" role="img" aria-label="Reference squat, 46.6 degrees dorsiflexion"></svg><figcaption id="cap-ref">Reference</figcaption></figure>
 <figure><svg id="fig-lim" viewBox="-0.6 -1.0 1.0 1.1" role="img" aria-label="Squat with the chosen dorsiflexion limit"></svg><figcaption id="cap-lim">Limited</figcaption></figure>
 </div>
 <p id="live" aria-live="polite"></p>
 
-</div></div><h2>Runs</h2>
+</div></div><section class="guide-notes" aria-labelledby="guide-title">
+<div><small>Field notes</small><h2 id="guide-title">Compare the poses</h2></div>
+<p>Keep the depth fixed and move the ankle slider. Watch the knee and hip on the right while the reference on the left stays still.</p>
+<p>Open <strong>Depth and assumptions</strong> to change the model. <a href="/runs/h1-tier-a/">Read how it works</a> before interpreting the differences.</p>
+</section>
+<h2>Runs</h2>
 <p class="note">Simulations are models with stated assumptions: information, not medical advice, and not a diagnosis. Everything runs in your browser; no person's data is in the repository.</p>
 <ul class="plain"><li><a href="/runs/">All hypothesis runs</a>, starting with <a href="/runs/h1-tier-a/">H1: reduced ankle dorsiflexion in a squat</a>.</li></ul>
 <h2 id="family">Health family</h2>
@@ -98,6 +109,7 @@
 <footer>
 <p><a href="https://platform.health.sovereignweb.site/">Build your own</a></p>
 <nav class="site-links" aria-label="About this site">
+  <a href="/runs/">All runs</a>
   <a href="/start/">Start here</a>
   <a href="/agents/">Use with your AI</a>
   <a href="/admin/">How this site was made</a>

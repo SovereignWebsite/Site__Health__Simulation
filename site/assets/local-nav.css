@@ -35,6 +35,8 @@ body header:has(> nav.local-links) a.clinic:hover { text-decoration:underline; t
 body:has(.family-credit) header:has(> nav.local-links) { padding-right:9.5rem }
 @media(max-width:1099px) {
   body:has(.family-credit) header:has(> nav.local-links) { padding-right:0; padding-top:3rem }
+  /* Pages without the home header keep a right gutter and clear the credit label (programme.dev SM-R3). */
+  body:has(.family-credit) header:not(.guide-head):has(> nav.local-links) { padding-right:1.25rem; padding-top:3.5rem }
 }
 @media(max-width:850px) {
   body header:has(> nav.local-links) { gap:.45rem .8rem }
